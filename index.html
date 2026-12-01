@@ -65,7 +65,7 @@
                 </div>
                 <div class="min-w-0">
                     <h1 class="text-base sm:text-xl font-bold text-slate-900 truncate">Kho Lưu Trữ Dữ Liệu</h1>
-                    <p class="text-[11px] sm:text-xs text-slate-500 truncate">Proxy bảo mật & Danh bạ (.vcf)</p>
+                    <p class="text-[11px] sm:text-xs text-slate-500 truncate">Proxy, Danh bạ (.vcf) & Ứng dụng (.apk)</p>
                 </div>
             </div>
 
@@ -76,6 +76,9 @@
                 </button>
                 <button onclick="switchTab('contacts')" id="tab-contacts" class="px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
                     Danh Bạ (<span id="tab-contacts-count">0</span> phần)
+                </button>
+                <button onclick="switchTab('apks')" id="tab-apks" class="px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+                    Ứng Dụng APK (<span id="tab-apks-count">3</span>)
                 </button>
             </div>
         </div>
@@ -142,6 +145,24 @@
             </div>
         </section>
 
+        <!-- KHU VỰC ỨNG DỤNG APK -->
+        <section id="section-apks" class="hidden space-y-4 sm:space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900">Kho Ứng Dụng Android (.APK)</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">Tải trực tiếp tệp dung lượng lớn thông qua GitHub Releases</p>
+                </div>
+                <span class="self-start sm:self-auto px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">
+                    Tổng cộng: <span id="total-apks-count">3</span> tệp APK
+                </span>
+            </div>
+
+            <!-- Grid chứa các thẻ tệp APK -->
+            <div id="apks-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                <!-- Nội dung APK được render từ JS -->
+            </div>
+        </section>
+
     </main>
 
     <!-- Footer (ẩn trên mobile để nhường chỗ cho Bottom Nav) -->
@@ -153,18 +174,24 @@
 
     <!-- Thanh điều hướng dưới cùng (Bottom Navigation Bar) chuyên dụng cho Điện thoại -->
     <nav class="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 pb-safe shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
-        <div class="grid grid-cols-2 h-16">
+        <div class="grid grid-cols-3 h-16">
             <button onclick="switchTab('proxies')" id="mobile-tab-proxies" class="flex flex-col items-center justify-center gap-1 text-indigo-600 font-semibold transition-colors active:bg-slate-50">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path>
                 </svg>
-                <span class="text-xs">Proxy (5 tệp)</span>
+                <span class="text-[11px]">Proxy (5)</span>
             </button>
             <button onclick="switchTab('contacts')" id="mobile-tab-contacts" class="flex flex-col items-center justify-center gap-1 text-slate-500 font-medium transition-colors active:bg-slate-50">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
                 </svg>
-                <span class="text-xs">Danh Bạ (<span id="mobile-tab-contacts-count">0</span> phần)</span>
+                <span class="text-[11px]">Danh Bạ (<span id="mobile-tab-contacts-count">0</span>)</span>
+            </button>
+            <button onclick="switchTab('apks')" id="mobile-tab-apks" class="flex flex-col items-center justify-center gap-1 text-slate-500 font-medium transition-colors active:bg-slate-50">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                </svg>
+                <span class="text-[11px]">APK (<span id="mobile-tab-apks-count">3</span>)</span>
             </button>
         </div>
     </nav>
@@ -1183,6 +1210,41 @@
         ];
 
         // ==========================================
+        // 2.5. DỮ LIỆU ỨNG DỤNG (.APK) - DÁN LINK GITHUB RELEASES TẠI ĐÂY
+        // Hướng dẫn: Tạo Release trên GitHub -> tải 3 file .apk lên -> copy link dán vào downloadUrl
+        // Ví dụ link: https://github.com/ten-tai-khoan/ten-repo/releases/download/v1.0/app1.apk
+        // ==========================================
+        const apkFiles = [
+            {
+                id: 'apk-1',
+                name: 'Ứng Dụng APK 1',
+                fileName: 'ung-dung-1.apk',
+                version: 'v1.0',
+                size: '> 100 MB',
+                description: 'Thay đổi tên, mô tả và dán link tải trực tiếp từ GitHub Releases.',
+                downloadUrl: 'PASTE_GITHUB_RELEASE_LINK_1_HERE'
+            },
+            {
+                id: 'apk-2',
+                name: 'Ứng Dụng APK 2',
+                fileName: 'ung-dung-2.apk',
+                version: 'v1.0',
+                size: '> 100 MB',
+                description: 'Thay đổi tên, mô tả và dán link tải trực tiếp từ GitHub Releases.',
+                downloadUrl: 'PASTE_GITHUB_RELEASE_LINK_2_HERE'
+            },
+            {
+                id: 'apk-3',
+                name: 'Ứng Dụng APK 3',
+                fileName: 'ung-dung-3.apk',
+                version: 'v1.0',
+                size: '> 100 MB',
+                description: 'Thay đổi tên, mô tả và dán link tải trực tiếp từ GitHub Releases.',
+                downloadUrl: 'PASTE_GITHUB_RELEASE_LINK_3_HERE'
+            }
+        ];
+
+        // ==========================================
         // 3. CÁC HÀM TIỆN ÍCH (SAO CHÉP, TẢI XUỐNG, PARSE & CHIA NHỎ VCF)
         // ==========================================
         const MAX_CONTACTS_PER_PART = 20;
@@ -1378,28 +1440,25 @@
         // 4. ĐIỀU KHIỂN GIAO DIỆN & RENDER
         // ==========================================
         function switchTab(tab) {
-            const secProxies = document.getElementById('section-proxies');
-            const secContacts = document.getElementById('section-contacts');
-            const btnProxies = document.getElementById('tab-proxies');
-            const btnContacts = document.getElementById('tab-contacts');
-            const mobProxies = document.getElementById('mobile-tab-proxies');
-            const mobContacts = document.getElementById('mobile-tab-contacts');
+            const tabs = ['proxies', 'contacts', 'apks'];
+            tabs.forEach(t => {
+                const section = document.getElementById(`section-${t}`);
+                const desktopBtn = document.getElementById(`tab-${t}`);
+                const mobileBtn = document.getElementById(`mobile-tab-${t}`);
+                const isActive = t === tab;
 
-            if (tab === 'proxies') {
-                secProxies.classList.remove('hidden');
-                secContacts.classList.add('hidden');
-                btnProxies.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-600 shadow-sm';
-                btnContacts.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
-                mobProxies.className = 'flex flex-col items-center justify-center gap-1 text-indigo-600 font-semibold transition-colors active:bg-slate-50';
-                mobContacts.className = 'flex flex-col items-center justify-center gap-1 text-slate-500 font-medium transition-colors active:bg-slate-50';
-            } else {
-                secProxies.classList.add('hidden');
-                secContacts.classList.remove('hidden');
-                btnContacts.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-600 shadow-sm';
-                btnProxies.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
-                mobContacts.className = 'flex flex-col items-center justify-center gap-1 text-indigo-600 font-semibold transition-colors active:bg-slate-50';
-                mobProxies.className = 'flex flex-col items-center justify-center gap-1 text-slate-500 font-medium transition-colors active:bg-slate-50';
-            }
+                if (section) section.classList.toggle('hidden', !isActive);
+                if (desktopBtn) {
+                    desktopBtn.className = isActive
+                        ? 'px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-600 shadow-sm'
+                        : 'px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
+                }
+                if (mobileBtn) {
+                    mobileBtn.className = isActive
+                        ? 'flex flex-col items-center justify-center gap-1 text-indigo-600 font-semibold transition-colors active:bg-slate-50'
+                        : 'flex flex-col items-center justify-center gap-1 text-slate-500 font-medium transition-colors active:bg-slate-50';
+                }
+            });
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -1684,6 +1743,111 @@
             }
         }
 
+        // Kiểm tra link APK đã được người dùng cấu hình hay chưa
+        function isValidApkUrl(url) {
+            return Boolean(url && /^https?:\/\//i.test(url.trim()));
+        }
+
+        function renderApks() {
+            const container = document.getElementById('apks-container');
+            const totalCount = apkFiles.length;
+
+            const desktopBadge = document.getElementById('tab-apks-count');
+            const mobileBadge = document.getElementById('mobile-tab-apks-count');
+            const totalLabel = document.getElementById('total-apks-count');
+            if (desktopBadge) desktopBadge.textContent = totalCount;
+            if (mobileBadge) mobileBadge.textContent = totalCount;
+            if (totalLabel) totalLabel.textContent = totalCount;
+
+            container.innerHTML = apkFiles.map(apk => {
+                const ready = isValidApkUrl(apk.downloadUrl);
+                return `
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between">
+                        <div class="p-4 sm:p-5 space-y-3">
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <h3 class="font-bold text-slate-900 text-sm sm:text-base truncate">${escapeHtml(apk.name)}</h3>
+                                        <p class="text-xs font-mono text-slate-500 truncate">${escapeHtml(apk.fileName)}</p>
+                                    </div>
+                                </div>
+                                <span class="px-2 py-1 rounded-lg text-[11px] font-semibold shrink-0 ${
+                                    ready
+                                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                    : 'bg-amber-50 text-amber-700 border border-amber-200'
+                                }">
+                                    ${ready ? 'Sẵn sàng' : 'Chưa gắn link'}
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="text-xs font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg">${escapeHtml(apk.version)}</span>
+                                <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">${escapeHtml(apk.size)}</span>
+                            </div>
+
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${escapeHtml(apk.description)}</p>
+                        </div>
+
+                        <div class="px-4 sm:px-5 py-3.5 bg-slate-50 border-t border-slate-200 grid grid-cols-5 gap-2">
+                            <button onclick="handleApkDownload('${apk.id}')" class="col-span-3 justify-center px-3 py-2.5 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition-all flex items-center gap-1.5">
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                                </svg>
+                                <span>Tải APK</span>
+                            </button>
+                            <button onclick="copyApkLink('${apk.id}')" class="col-span-2 justify-center px-3 py-2.5 bg-white hover:bg-slate-100 active:scale-[0.98] text-slate-700 border border-slate-200 text-xs sm:text-sm font-semibold rounded-xl transition-all flex items-center gap-1.5">
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                </svg>
+                                <span>Copy link</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function handleApkDownload(apkId) {
+            const apk = apkFiles.find(a => a.id === apkId);
+            if (!apk) return;
+
+            if (!isValidApkUrl(apk.downloadUrl)) {
+                showToast('Chưa gắn link! Hãy dán link GitHub Releases vào mục apkFiles trong index.html.');
+                return;
+            }
+
+            try {
+                const link = document.createElement('a');
+                link.href = apk.downloadUrl.trim();
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.download = apk.fileName;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                showToast(`Đang bắt đầu tải xuống: ${apk.fileName}`);
+            } catch (err) {
+                console.error('Lỗi tải APK:', err);
+                showToast('Không thể mở link tải, bạn hãy thử bấm Copy link.');
+            }
+        }
+
+        function copyApkLink(apkId) {
+            const apk = apkFiles.find(a => a.id === apkId);
+            if (!apk) return;
+
+            if (!isValidApkUrl(apk.downloadUrl)) {
+                showToast('Chưa gắn link tải cho tệp APK này!');
+                return;
+            }
+            copyText(apk.downloadUrl.trim(), `Đã sao chép link tải: ${apk.fileName}`);
+        }
+
         // Khởi tạo giao diện khi tải trang
         window.addEventListener('DOMContentLoaded', () => {
             renderCityFilters();
@@ -1691,6 +1855,7 @@
             updateContactBadges();
             renderContactCityFilters();
             renderContacts();
+            renderApks();
         });
     </script>
 </body>

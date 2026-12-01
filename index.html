@@ -2,19 +2,20 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kho Lưu Trữ Proxy & Danh Bạ</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Kho Lưu Trữ Proxy, Danh Bạ & APK</title>
     <!-- Tải Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Tải Font Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
-        /* Ẩn thanh cuộn ngang cho bộ lọc trên điện thoại */
+        /* Ẩn thanh cuộn cho danh sách bộ lọc vuốt ngang trên điện thoại */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -22,281 +23,279 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
-        /* Thanh cuộn tùy chỉnh cho danh sách dài */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f5f9;
-            border-radius: 8px;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 8px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
-        /* Hỗ trợ vùng an toàn trên iPhone (tai thỏ / thanh home) */
+        /* Hỗ trợ vùng an toàn cho iPhone tai thỏ / Dynamic Island */
         .pb-safe {
-            padding-bottom: env(safe-area-inset-bottom, 0px);
+            padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
         }
     </style>
 </head>
-<body class="text-slate-800 antialiased min-h-screen flex flex-col pb-20 sm:pb-0">
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col pb-24 md:pb-10">
 
-    <!-- Thông báo nổi (Toast Notification) tối ưu vị trí trên điện thoại -->
-    <div id="toast" class="fixed bottom-24 sm:bottom-6 left-4 right-4 sm:left-auto sm:right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none flex items-center justify-center sm:justify-start gap-3 bg-slate-900/95 backdrop-blur-md text-white px-4 py-3.5 rounded-2xl shadow-2xl border border-slate-700">
-        <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-        </svg>
-        <span id="toast-message" class="text-sm font-medium truncate">Đã thực hiện thành công!</span>
-    </div>
-
-    <!-- Header -->
-    <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4 flex items-center justify-between gap-3">
+    <!-- Thanh tiêu đề cố định trên cùng -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+            <!-- Logo & Tên trang -->
             <div class="flex items-center gap-3 min-w-0">
-                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-sm shrink-0">
-                    <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path>
                     </svg>
                 </div>
                 <div class="min-w-0">
-                    <h1 class="text-base sm:text-xl font-bold text-slate-900 truncate">Kho Lưu Trữ Dữ Liệu</h1>
-                    <p class="text-[11px] sm:text-xs text-slate-500 truncate">Proxy, Danh bạ (.vcf) & Ứng dụng (.apk)</p>
+                    <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">Kho Lưu Trữ Cá Nhân</h1>
+                    <p class="text-[11px] sm:text-xs text-slate-500 truncate">Proxy • Danh Bạ (≤20 số) • Ứng Dụng APK</p>
                 </div>
             </div>
 
-            <!-- Thanh chuyển đổi Tab trên máy tính / tablet -->
-            <div class="hidden sm:flex bg-slate-100 p-1 rounded-xl">
-                <button onclick="switchTab('proxies')" id="tab-proxies" class="px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-600 shadow-sm">
-                    Danh Sách Proxy (5)
+            <!-- Thanh chuyển Tab dành cho Máy tính / Tablet -->
+            <nav class="hidden md:flex items-center gap-1 p-1 bg-slate-100 rounded-xl border border-slate-200/60">
+                <button id="tab-proxies" onclick="switchTab('proxies')" class="px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-600 shadow-xs flex items-center gap-2">
+                    <span>Proxy</span>
+                    <span id="tab-proxies-count" class="px-2 py-0.5 rounded-full text-xs bg-indigo-50 text-indigo-600">5</span>
                 </button>
-                <button onclick="switchTab('contacts')" id="tab-contacts" class="px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
-                    Danh Bạ (<span id="tab-contacts-count">0</span> phần)
+                <button id="tab-contacts" onclick="switchTab('contacts')" class="px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 flex items-center gap-2">
+                    <span>Danh Bạ</span>
+                    <span id="tab-contacts-count" class="px-2 py-0.5 rounded-full text-xs bg-slate-200/80 text-slate-700">0</span>
                 </button>
-                <button onclick="switchTab('apks')" id="tab-apks" class="px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
-                    Ứng Dụng APK (<span id="tab-apks-count">3</span>)
+                <button id="tab-apks" onclick="switchTab('apks')" class="px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 flex items-center gap-2">
+                    <span>Ứng Dụng APK</span>
+                    <span id="tab-apks-count" class="px-2 py-0.5 rounded-full text-xs bg-slate-200/80 text-slate-700">2</span>
                 </button>
-            </div>
+            </nav>
         </div>
     </header>
 
     <!-- Nội dung chính -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8">
+    <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 pt-4 sm:pt-6">
 
-        <!-- KHU VỰC PROXY -->
-        <section id="section-proxies" class="space-y-4 sm:space-y-6">
-            <!-- Bộ lọc khu vực Proxy: Cuộn ngang mượt trên điện thoại -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div id="proxy-city-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-3 px-3 sm:mx-0 sm:px-0">
-                    <!-- Các nút lọc thành phố sẽ được render bằng JS -->
+        <!-- ========================================== -->
+        <!-- PHẦN 1: DANH SÁCH PROXY                    -->
+        <!-- ========================================== -->
+        <section id="section-proxies" class="space-y-4">
+            <!-- Thanh công cụ Proxy -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-xs space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-slate-900">Danh Sách Proxy (<span id="total-proxies-count">35</span> dòng)</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Tách sẵn Host và Pass/Session để bấm sao chép từng phần tiện lợi.</p>
+                    </div>
+                    <button onclick="copyAllVisibleProxies()" class="w-full sm:w-auto px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 shadow-xs active:scale-[0.98] transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                        </svg>
+                        <span>Sao chép tất cả đang hiển thị</span>
+                    </button>
                 </div>
-                <button onclick="copyAllVisibleProxies()" class="w-full sm:w-auto justify-center px-4 py-3 sm:py-2.5 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white text-sm font-semibold rounded-xl shadow-sm transition-all flex items-center gap-2 shrink-0">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
-                    </svg>
-                    <span>Sao chép tất cả đang hiển thị</span>
-                </button>
+
+                <!-- Bộ lọc thành phố cuộn ngang -->
+                <div id="proxy-city-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
             </div>
 
-            <!-- Grid chứa các thẻ tệp Proxy -->
-            <div id="proxies-container" class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
-                <!-- Nội dung Proxy được render từ JS -->
-            </div>
+            <!-- Danh sách thẻ Proxy -->
+            <div id="proxies-container" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
         </section>
 
-        <!-- KHU VỰC DANH BẠ -->
-        <section id="section-contacts" class="hidden space-y-4 sm:space-y-6">
-            <!-- Bộ lọc khu vực & Chế độ chia danh bạ (≤ 20 số/phần) -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div id="contact-city-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-3 px-3 sm:mx-0 sm:px-0">
-                    <!-- Các nút lọc khu vực danh bạ sẽ được render bằng JS -->
-                </div>
-                <div class="grid grid-cols-2 sm:flex bg-slate-200/70 p-1 rounded-xl shrink-0">
-                    <button onclick="setContactMode('CITY')" id="mode-contact-city" class="px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-blue-600 shadow-xs">
-                        Theo khu vực (≤20)
-                    </button>
-                    <button onclick="setContactMode('ORIGINAL')" id="mode-contact-original" class="px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900">
-                        Theo tệp gốc (≤20)
-                    </button>
-                </div>
-            </div>
+        <!-- ========================================== -->
+        <!-- PHẦN 2: DANH BẠ (.VCF CHIA NHỎ <= 20 SỐ)   -->
+        <!-- ========================================== -->
+        <section id="section-contacts" class="hidden space-y-4">
+            <!-- Thanh công cụ tìm kiếm & phân loại Danh bạ -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-xs space-y-3">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-slate-900">
+                            Kho Danh Bạ (<span id="total-parts-count">0</span> phần • <span id="total-contacts-count">0</span> số)
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Tự động chia nhỏ tối đa 20 số/tệp .VCF để dễ dàng nhập vào điện thoại.</p>
+                    </div>
 
-            <!-- Thanh tìm kiếm danh bạ tối ưu cho mobile (font 16px chống auto-zoom trên iOS) -->
-            <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center">
-                <div class="relative w-full sm:w-96">
-                    <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <!-- Chuyển chế độ chia danh bạ -->
+                    <div class="grid grid-cols-2 sm:inline-flex p-1 bg-slate-100 rounded-xl border border-slate-200/70 gap-1">
+                        <button id="mode-contact-city" onclick="setContactMode('CITY')" class="px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-blue-600 shadow-xs">
+                            Theo khu vực (≤20)
+                        </button>
+                        <button id="mode-contact-original" onclick="setContactMode('ORIGINAL')" class="px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900">
+                            Theo tệp gốc (≤20)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ô tìm kiếm (cỡ chữ text-base chống tự phóng to trên iOS) -->
+                <div class="relative">
+                    <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                     </svg>
-                    <input type="text" id="contact-search" oninput="renderContacts()" placeholder="Tìm tên phần (vd: Buraydah 1), tên hoặc SĐT..." class="w-full pl-10 pr-4 py-3 sm:py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all">
+                    <input
+                        id="contact-search"
+                        type="text"
+                        oninput="handleContactSearch()"
+                        placeholder="Tìm theo tên, khu vực hoặc số điện thoại..."
+                        class="w-full pl-11 pr-10 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-base sm:text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all"
+                    >
+                    <button id="contact-search-clear" onclick="clearContactSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-slate-600 rounded-lg">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
                 </div>
-                <div class="flex items-center justify-between sm:justify-end text-xs sm:text-sm text-slate-500 px-1">
-                    <span class="sm:hidden">Hiển thị:</span>
-                    <span>Tổng: <span id="total-contacts-count" class="font-bold text-slate-900">0</span> số (<span id="total-parts-count" class="font-bold text-blue-600">0</span> phần • tối đa 20 số/phần)</span>
-                </div>
+
+                <!-- Bộ lọc khu vực danh bạ cuộn ngang -->
+                <div id="contact-city-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
             </div>
 
-            <!-- Grid chứa các phần danh bạ VCF -->
-            <div id="contacts-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-                <!-- Nội dung Danh bạ được render từ JS -->
-            </div>
+            <!-- Danh sách các phần danh bạ (.vcf) -->
+            <div id="contacts-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </section>
 
-        <!-- KHU VỰC ỨNG DỤNG APK -->
-        <section id="section-apks" class="hidden space-y-4 sm:space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
-                <div>
-                    <h2 class="text-base sm:text-lg font-bold text-slate-900">Kho Ứng Dụng Android (.APK)</h2>
-                    <p class="text-xs sm:text-sm text-slate-500">Tải trực tiếp tệp dung lượng lớn thông qua GitHub Releases</p>
-                </div>
-                <span class="self-start sm:self-auto px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">
-                    Tổng cộng: <span id="total-apks-count">3</span> tệp APK
-                </span>
+        <!-- ========================================== -->
+        <!-- PHẦN 3: ỨNG DỤNG APK                       -->
+        <!-- ========================================== -->
+        <section id="section-apks" class="hidden space-y-4">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+                <h2 class="text-base sm:text-lg font-bold text-slate-900">Kho Ứng Dụng Android (<span id="total-apks-count">2</span> tệp)</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">Tải trực tiếp tệp cài đặt <code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-xs">.apk</code> tốc độ cao từ GitHub Releases.</p>
             </div>
 
-            <!-- Grid chứa các thẻ tệp APK -->
-            <div id="apks-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-                <!-- Nội dung APK được render từ JS -->
-            </div>
+            <div id="apks-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </section>
-
     </main>
 
-    <!-- Footer (ẩn trên mobile để nhường chỗ cho Bottom Nav) -->
-    <footer class="hidden sm:block bg-white border-t border-slate-200 py-5 mt-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-500">
-            Trang web lưu trữ cá nhân • Dữ liệu được đóng gói trực tiếp trong tệp HTML để truy cập nhanh mọi lúc, mọi nơi.
-        </div>
-    </footer>
-
-    <!-- Thanh điều hướng dưới cùng (Bottom Navigation Bar) chuyên dụng cho Điện thoại -->
-    <nav class="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 pb-safe shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
+    <!-- Thanh điều hướng dưới đáy màn hình dành riêng cho Điện thoại -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(15,23,42,0.06)] pb-safe">
         <div class="grid grid-cols-3 h-16">
-            <button onclick="switchTab('proxies')" id="mobile-tab-proxies" class="flex flex-col items-center justify-center gap-1 text-indigo-600 font-semibold transition-colors active:bg-slate-50">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path>
-                </svg>
-                <span class="text-[11px]">Proxy (5)</span>
+            <button id="mobile-tab-proxies" onclick="switchTab('proxies')" class="flex flex-col items-center justify-center gap-1 text-indigo-600 font-semibold transition-colors active:bg-slate-50">
+                <div class="relative">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
+                    </svg>
+                    <span id="mobile-tab-proxies-count" class="absolute -top-1.5 -right-3.5 px-1.5 min-w-[18px] h-[18px] rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center">5</span>
+                </div>
+                <span class="text-[11px]">Proxy</span>
             </button>
-            <button onclick="switchTab('contacts')" id="mobile-tab-contacts" class="flex flex-col items-center justify-center gap-1 text-slate-500 font-medium transition-colors active:bg-slate-50">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                </svg>
-                <span class="text-[11px]">Danh Bạ (<span id="mobile-tab-contacts-count">0</span>)</span>
+
+            <button id="mobile-tab-contacts" onclick="switchTab('contacts')" class="flex flex-col items-center justify-center gap-1 text-slate-500 font-medium transition-colors active:bg-slate-50">
+                <div class="relative">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    <span id="mobile-tab-contacts-count" class="absolute -top-1.5 -right-4 px-1.5 min-w-[18px] h-[18px] rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+                </div>
+                <span class="text-[11px]">Danh Bạ</span>
             </button>
-            <button onclick="switchTab('apks')" id="mobile-tab-apks" class="flex flex-col items-center justify-center gap-1 text-slate-500 font-medium transition-colors active:bg-slate-50">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
-                </svg>
-                <span class="text-[11px]">APK (<span id="mobile-tab-apks-count">3</span>)</span>
+
+            <button id="mobile-tab-apks" onclick="switchTab('apks')" class="flex flex-col items-center justify-center gap-1 text-slate-500 font-medium transition-colors active:bg-slate-50">
+                <div class="relative">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                    </svg>
+                    <span id="mobile-tab-apks-count" class="absolute -top-1.5 -right-3.5 px-1.5 min-w-[18px] h-[18px] rounded-full bg-emerald-600 text-white text-[10px] font-bold flex items-center justify-center">2</span>
+                </div>
+                <span class="text-[11px]">APK</span>
             </button>
         </div>
     </nav>
 
+    <!-- Thông báo nổi (Toast) thay thế cho alert() -->
+    <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200 max-w-[92vw]">
+        <div class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2">
+            <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span id="toast-message" class="truncate">Đã sao chép!</span>
+        </div>
+    </div>
+
     <script>
         // ==========================================
-        // 1. DỮ LIỆU PROXY (ĐÃ XÓA CỔNG VÀ TÊN ĐĂNG NHẬP)
+        // 1. DỮ LIỆU PROXY (ĐÃ XÓA CỔNG & TÊN ĐĂNG NHẬP)
         // ==========================================
+        const PROXY_HOST = 'core-residential.evomi.com';
+
         const proxyFiles = [
             {
                 id: 'proxy-jeddah',
                 city: 'Jeddah',
                 fileName: 'proxies mới jeddah.txt',
-                sanitizedLines: [
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-GIM0SLVBC_lifetime-1440',
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-150YUHA4J_lifetime-1440',
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-YARR7RENR_lifetime-1440',
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-LPONBRGVM_lifetime-1440',
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-D8QH2BB6E_lifetime-1440',
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-JUYIHPO6T_lifetime-1440',
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-T9IT2N7IW_lifetime-1440',
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-AP4B2DBSF_lifetime-1440',
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-WGKXW2WNF_lifetime-1440',
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-H1WH0VEIG_lifetime-1440'
+                sessions: [
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-GIM0SLVBC_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-150YUHA4J_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-YARR7RENR_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-LPONBRGVM_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-D8QH2BB6E_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-JUYIHPO6T_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-T9IT2N7IW_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-AP4B2DBSF_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-WGKXW2WNF_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-H1WH0VEIG_lifetime-1440'
                 ]
             },
             {
                 id: 'proxy-riyadh',
                 city: 'Riyadh',
                 fileName: 'proxies mới riyadh.txt',
-                sanitizedLines: [
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-NDPICD932_lifetime-1440',
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-LH5T0JICD_lifetime-1440',
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-8MY9MCFKE_lifetime-1440',
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-7DFTL6QOM_lifetime-1440',
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-MWC1882EJ_lifetime-1440',
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-Q7I7B0OLZ_lifetime-1440',
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-05AIARU7K_lifetime-1440',
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-L1JKYNLS9_lifetime-1440',
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-ALIHV2FE8_lifetime-1440',
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-ZO3ROVJLB_lifetime-1440'
+                sessions: [
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-NDPICD932_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-LH5T0JICD_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-8MY9MCFKE_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-7DFTL6QOM_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-MWC1882EJ_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-Q7I7B0OLZ_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-05AIARU7K_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-L1JKYNLS9_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-ALIHV2FE8_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-ZO3ROVJLB_lifetime-1440'
                 ]
             },
             {
                 id: 'proxy-buraydah',
                 city: 'Buraydah',
                 fileName: 'proxy mới buraydah.txt',
-                sanitizedLines: [
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-ETHJSLRPU_lifetime-1440',
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-R8CTF6LRZ_lifetime-1440',
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-4A4JWX2KV_lifetime-1440',
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-3UV3VO0EC_lifetime-1440',
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-TSER0NXX8_lifetime-1440'
+                sessions: [
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-ETHJSLRPU_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-R8CTF6LRZ_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-4A4JWX2KV_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-3UV3VO0EC_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-TSER0NXX8_lifetime-1440'
                 ]
             },
             {
                 id: 'proxy-dammam',
                 city: 'Dammam',
                 fileName: 'proxy mới dammam.txt',
-                sanitizedLines: [
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-B085W1ITI_lifetime-1440',
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-TLRNNILMT_lifetime-1440',
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-D149KVJBC_lifetime-1440',
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-RKY5P7QPM_lifetime-1440',
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-C86348OA5_lifetime-1440'
+                sessions: [
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-B085W1ITI_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-TLRNNILMT_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-D149KVJBC_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-RKY5P7QPM_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-C86348OA5_lifetime-1440'
                 ]
             },
             {
                 id: 'proxy-khobar',
                 city: 'Khobar',
                 fileName: 'proxy mới khobar.txt',
-                sanitizedLines: [
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-4XWNON5ZW_lifetime-1440',
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-OY93LN2Q2_lifetime-1440',
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-AFJBJAMMY_lifetime-1440',
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-0WKGIPALT_lifetime-1440',
-                    'socks5://core-residential.evomi.com:nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-KZHXO06J6_lifetime-1440'
+                sessions: [
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-4XWNON5ZW_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-OY93LN2Q2_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-AFJBJAMMY_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-0WKGIPALT_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-KZHXO06J6_lifetime-1440'
                 ]
             }
-        ];
+        ].map(f => ({
+            ...f,
+            sanitizedLines: f.sessions.map(pass => `socks5://${PROXY_HOST}:${pass}`)
+        }));
 
         // ==========================================
-        // 2. DỮ LIỆU DANH BẠ (.VCF) - ĐẦY ĐỦ 16 TỆP
+        // 2. DỮ LIỆU 17 TỆP DANH BẠ (.VCF)
         // ==========================================
-        function buildVcfContent(rows) {
-            return rows.map(([fn, tel, org]) => {
-                const lines = [
-                    'BEGIN:VCARD',
-                    'VERSION:3.0',
-                    `FN:${fn}`,
-                    `N:;${fn};;;`,
-                    `TEL;TYPE=CELL:${tel}`
-                ];
-                if (org) lines.push(`ORG:${org}`);
-                lines.push('CATEGORIES:myContacts', 'END:VCARD');
-                return lines.join('\r\n');
-            }).join('\r\n');
-        }
-
         const vcfFiles = [
             {
                 id: 'vcf-250-jeddah',
+                city: 'Jeddah',
                 fileName: '250 jeddah.vcf',
-                tag: 'Jeddah',
-                content: buildVcfContent([
+                contacts: [
                     ["Ahmed 250 Jeddah 2/5", "+966544145300"],
                     ["800.1 Outcall Jeddah 16.7", "+966566612307"],
                     ["800.1 Jeddah Outcall 29.5", "+966551867467"],
@@ -381,13 +380,13 @@
                     ["250.1 Jeddah 11.6", "+966557229941"],
                     ["250 Jeddah Bawadi 25.9", "+966597335593"],
                     ["250 . 1 Jeddah 10.5", "+966566208494"]
-                ])
+                ]
             },
             {
                 id: 'vcf-buraydah-iphone',
+                city: 'Buraydah',
                 fileName: 'Buraydah iphone.vcf',
-                tag: 'Buraydah iPhone',
-                content: buildVcfContent([
+                contacts: [
                     ["Almudayfir250 Buraydah", "+966538951078"],
                     ["bu250", "+966566716887"],
                     ["Buảydah 250 H", "+966556145137"],
@@ -483,13 +482,13 @@
                     ["250Buraydah 30/12", "+966532810423"],
                     ["250/1 Unaiza 31/1", "+966535407770"],
                     ["250/ Buraydah Abdalaziz", "+966581239092"]
-                ])
+                ]
             },
             {
                 id: 'vcf-buraydah-moi',
+                city: 'Buraydah',
                 fileName: 'buraydah mới.vcf',
-                tag: 'Buraydah',
-                content: buildVcfContent([
+                contacts: [
                     [". 250.1 Buraydah 28.6", "+966551286205"],
                     [". Buraydah 3 7 .250", "+966539000615"],
                     [". Buraydah.1.7 250", "+966554882701"],
@@ -570,13 +569,13 @@
                     ["500.2 Buraydah 4.7", "+966551020551"],
                     ["500.2 Buraydah 26.4", "+966536529925"],
                     ["500.2 Buraydah 1.5", "+966567555558"]
-                ])
+                ]
             },
             {
                 id: 'vcf-jeddah-iphone',
+                city: 'Jeddah',
                 fileName: 'jeddah iphone.vcf',
-                tag: 'Jeddah iPhone',
-                content: buildVcfContent([
+                contacts: [
                     ["-_-200 Jeddah", "+966592318807"],
                     ["20/10 200 Jedda الحمدالله دايما وابدا", "+966566096695", "الحمدالله دايما وابدا"],
                     ["200-1/05/11 Jeddah", "+966506904265"],
@@ -688,14 +687,14 @@
                     ["500-2jeddah7/11", "+966546527418"],
                     ["7/10/200 Jeddah", "+966549954587"],
                     ["800/1hr Jeddah 30/12", "+966505315544"],
-                    ["ㅤㅤㅤㅤㅤㅤㅤㅤ250/1 Jeddah 15/1", "+966567793910"]
-                ])
+                    ["250/1 Jeddah 15/1", "+966567793910"]
+                ]
             },
             {
-                id: 'vcf-jeddah',
+                id: 'vcf-jeddah-main',
+                city: 'Jeddah',
                 fileName: 'jeddah.vcf',
-                tag: 'Jeddah',
-                content: buildVcfContent([
+                contacts: [
                     [".200 Jeddah 6.5", "+966564735797"],
                     ["200 1 Jeddah 10.9", "+966535010266"],
                     ["200 Già Jeddah 26.9", "+966504646417"],
@@ -888,7 +887,7 @@
                     ["khaled Jeddah 6.6 .200", "+966555468001"],
                     ["Mohammed 12.7 200 Jeddah", "+966569405391", "Mohammed"],
                     ["Naif 7.9 Jeddah 200", "+966504681673"],
-                    ["𝑺𝒐𝒎𝒐𝒐 𝑨𝒍𝒇𝒂𝒌𝒉𝒂𝒎𝒂 200. 1 Jeddah .2.9", "+966507055674", "𝑺?𝒐?𝒎?𝒐?𝒐? 𝑨?𝒍?"],
+                    ["𝑺𝒐𝒎𝒐𝒐 𝑨𝒍𝒇𝒂𝒌𝒉𝒂𝒎𝒂 200. 1 Jeddah .2.9", "+966507055674"],
                     ["Sudan 200.1 Jeddah 17.7", "+966532970263"],
                     ["أبو إياد 200.2.7 Jeddah", "+966542191222"],
                     ["أبو سامي Jeddah 2/5 200", "+966531122099"],
@@ -907,26 +906,26 @@
                     ["هذا اميري الحقيقي 👑 Jeddah.5.7.200", "+966590000022"],
                     ["200.1 Safa Jeddah 19.7", "+966540338895"],
                     ["طيب القلب❤️ Kén Thichd Gầy 200.jeddha 20.9", "+966555244330"]
-                ])
+                ]
             },
             {
                 id: 'vcf-contacts-hofu',
+                city: 'Hofuf',
                 fileName: 'contacts hofu.vcf',
-                tag: 'Hofuf',
-                content: buildVcfContent([
+                contacts: [
                     ["250.1 Hofu 26.6", "+966555837333"],
                     ["250.1 Hofu 10.6", "+966545966085"],
                     ["250.1 Hofu 14.6", "+966533278879"],
                     ["500.2 Hofu 21.6", "+966557041163"],
                     ["Hofu 9.6.250", "+966568692263"],
                     ["Smile Hofuf 250.1 .5.6", "+966595800787"]
-                ])
+                ]
             },
             {
                 id: 'vcf-contacts-jeddah-1',
+                city: 'Jeddah',
                 fileName: 'contacts (1) jeddah 1.vcf',
-                tag: 'Jeddah',
-                content: buildVcfContent([
+                contacts: [
                     ["Jeddah.2.6.250", "+966564748105"],
                     ["Jeddah 200 .21.5", "+966506641628"],
                     ["Già Khó Jeddah.2.6 .250.", "+966531103557"],
@@ -960,13 +959,13 @@
                     ["Jeddah 500.17.5 Jed jeddah200", "+966566167022", "ريان"],
                     ["Jeddah 400.1 2 Giril 11.5", "+966596677643"],
                     ["Già 200.1 Jeddah 26.6", "+966544450637"]
-                ])
+                ]
             },
             {
-                id: 'vcf-buraydah-38',
+                id: 'vcf-contacts-buraydah-38',
+                city: 'Buraydah',
                 fileName: 'contacts buraydah38 số.vcf',
-                tag: 'Buraydah',
-                content: buildVcfContent([
+                contacts: [
                     [".250.1 Buraydah 20.4", "+966567761630"],
                     [".Buraydah 7.5 250", "+966505829579"],
                     ["200.1 Buraydah 9.5", "+966504156220"],
@@ -1005,13 +1004,13 @@
                     ["🤍🖤 Buraydah 300", "+966559649157"],
                     ["250.10.5 Buraydah", "+966541188623"],
                     ["300/1 Buraydah22/11", "+966556069741"]
-                ])
+                ]
             },
             {
                 id: 'vcf-contacts-jeddah-2',
+                city: 'Jeddah',
                 fileName: 'contacts jeddah 2.vcf',
-                tag: 'Jeddah',
-                content: buildVcfContent([
+                contacts: [
                     ["Jeddah.2.6.250", "+966564748105"],
                     ["Jeddah 200 .21.5", "+966506641628"],
                     ["Già Khó Jeddah.2.6 .250.", "+966531103557"],
@@ -1068,45 +1067,45 @@
                     ["250.1 Jeddah 6.6", "+966539380003"],
                     ["250.1 Jeddah 26.4", "+966550448996"],
                     ["250.1 Jeddah 26.6", "+966556161643"]
-                ])
+                ]
             },
             {
                 id: 'vcf-contacts-jeddah-3',
+                city: 'Jeddah',
                 fileName: 'contacts jeddah3.vcf',
-                tag: 'Jeddah',
-                content: buildVcfContent([
+                contacts: [
                     ["200.1 Jeddah 14.5", "+966507709359"]
-                ])
+                ]
             },
             {
                 id: 'vcf-contacts-jeddah-4',
+                city: 'Jeddah',
                 fileName: 'contacts jeddah 4.vcf',
-                tag: 'Jeddah',
-                content: buildVcfContent([
+                contacts: [
                     ["200.1 Jeddah 6.6", "+966561101440"]
-                ])
+                ]
             },
             {
                 id: 'vcf-contacts-jeddah-5',
+                city: 'Jeddah',
                 fileName: 'contacts jeddah 5.vcf',
-                tag: 'Jeddah',
-                content: buildVcfContent([
+                contacts: [
                     ["200.1 Jeddah 13.6", "+966548738406"]
-                ])
+                ]
             },
             {
                 id: 'vcf-contacts-jeddah-6',
+                city: 'Jeddah',
                 fileName: 'contacts jeddah 6.vcf',
-                tag: 'Jeddah',
-                content: buildVcfContent([
+                contacts: [
                     ["Jeddah.2.6.250", "+966564748105"]
-                ])
+                ]
             },
             {
                 id: 'vcf-dammam',
+                city: 'Dammam',
                 fileName: 'dammam.vcf',
-                tag: 'Dammam',
-                content: buildVcfContent([
+                contacts: [
                     ["🇸🇦 Dammam 250.28.5", "+966568404488"],
                     ["200.1dammam26.5", "+966549764423"],
                     ["250.1 Dammam 21.7", "+966501628605"],
@@ -1131,13 +1130,13 @@
                     ["redaredaalasil Dammam 250.1 2.7", "+966548279973"],
                     ["redaredaalasil Dammam 250", "+966548279973"],
                     ["بو عبدالعزيز Dammam 250.18.6", "+966505933151"]
-                ])
+                ]
             },
             {
                 id: 'vcf-hofuf',
+                city: 'Hofuf',
                 fileName: 'hofuf.vcf',
-                tag: 'Hofuf',
-                content: buildVcfContent([
+                contacts: [
                     ["250.1 Hofu 19.7", "+966567479903"],
                     ["250.1 Hofu 21.7", "+966502995112"],
                     ["250.1 Hofu 8.8", "+966574351912"],
@@ -1152,13 +1151,13 @@
                     ["500.2 Hofu 21.6", "+966557041163"],
                     ["Hofu 9.6.250", "+966568692263"],
                     ["Smile Hofuf 250.1 .5.6", "+966595800787"]
-                ])
+                ]
             },
             {
                 id: 'vcf-khobar',
+                city: 'Khobar',
                 fileName: 'Khobar.vcf',
-                tag: 'Khobar',
-                content: buildVcfContent([
+                contacts: [
                     ["ً Khobar 250.29.7", "+966555954377"],
                     [". Khobar.56.250", "+966508916668"],
                     ["250 . 1 Khobar 9.5", "+201006235825"],
@@ -1173,13 +1172,13 @@
                     ["300.1 Khobar 11.5", "+966532262310"],
                     ["300.1 Khobar 13.6", "+966503894849"],
                     ["AM Khobar 300.23.5", "+966500797897"]
-                ])
+                ]
             },
             {
-                id: 'vcf-contacts-riyadh',
+                id: 'vcf-riyadh',
+                city: 'Riyadh',
                 fileName: 'contacts.vcf',
-                tag: 'Riyadh',
-                content: buildVcfContent([
+                contacts: [
                     [". Riyadh 250.20.5", "+966500440211"],
                     ["200.1 Riyadh 11.6", "+966538347709"],
                     ["200.1 Riyadh 24.4", "+966559934441"],
@@ -1205,57 +1204,46 @@
                     ["سبحان الله والحمد لله Kèo Ngoài Riyadh 28/4", "+966555103499"],
                     ["‏شركة ابو فارس 250 Riyadh 24/4", "+966531812801", "‏شركة ابو فارس"],
                     ["نشاط Riyadh 200.7.6", "+966577593153", "نشاط"]
-                ])
+                ]
             }
         ];
 
         // ==========================================
-        // 2.5. DỮ LIỆU ỨNG DỤNG (.APK) - DÁN LINK GITHUB RELEASES TẠI ĐÂY
-        // Hướng dẫn: Tạo Release trên GitHub -> tải 3 file .apk lên -> copy link dán vào downloadUrl
-        // Ví dụ link: https://github.com/ten-tai-khoan/ten-repo/releases/download/v1.0/app1.apk
+        // 3. DỮ LIỆU ỨNG DỤNG (.APK) - GITHUB RELEASES
         // ==========================================
         const apkFiles = [
             {
-                id: 'apk-1',
-                name: 'Ứng Dụng APK 1',
-                fileName: 'ung-dung-1.apk',
-                version: 'v1.0',
-                size: '> 100 MB',
-                description: 'Thay đổi tên, mô tả và dán link tải trực tiếp từ GitHub Releases.',
-                downloadUrl: 'PASTE_GITHUB_RELEASE_LINK_1_HERE'
+                id: 'apk-snapchat',
+                name: 'Snapchat',
+                fileName: 'com.snapchat.android_14.17.0.48-304072_minAPI23.arm64-v8a.armeabi-v7a.nodpi._apkmirror.com.apk',
+                version: 'v14.17.0.48',
+                size: 'Android APK',
+                description: 'Ứng dụng Snapchat phiên bản 14.17.0.48 (hỗ trợ arm64-v8a & armeabi-v7a, Android 6.0+).',
+                downloadUrl: 'https://github.com/time6688-create/timeksa/releases/download/apk/com.snapchat.android_14.17.0.48-304072_minAPI23.arm64-v8a.armeabi-v7a.nodpi._apkmirror.com.apk'
             },
             {
-                id: 'apk-2',
-                name: 'Ứng Dụng APK 2',
-                fileName: 'ung-dung-2.apk',
-                version: 'v1.0',
-                size: '> 100 MB',
-                description: 'Thay đổi tên, mô tả và dán link tải trực tiếp từ GitHub Releases.',
-                downloadUrl: 'PASTE_GITHUB_RELEASE_LINK_2_HERE'
-            },
-            {
-                id: 'apk-3',
-                name: 'Ứng Dụng APK 3',
-                fileName: 'ung-dung-3.apk',
-                version: 'v1.0',
-                size: '> 100 MB',
-                description: 'Thay đổi tên, mô tả và dán link tải trực tiếp từ GitHub Releases.',
-                downloadUrl: 'PASTE_GITHUB_RELEASE_LINK_3_HERE'
+                id: 'apk-super-proxy',
+                name: 'Super Proxy',
+                fileName: 'Super_Proxy_2.5.3.apk',
+                version: 'v2.5.3',
+                size: 'Android APK',
+                description: 'Ứng dụng kết nối và quản lý Proxy (SOCKS5 / HTTP) nhanh chóng cho Android.',
+                downloadUrl: 'https://github.com/time6688-create/timeksa/releases/download/apk/Super_Proxy_2.5.3.apk'
             }
         ];
 
         // ==========================================
-        // 3. CÁC HÀM TIỆN ÍCH (SAO CHÉP, TẢI XUỐNG, PARSE & CHIA NHỎ VCF)
+        // 4. TIỆN ÍCH CHUNG & XỬ LÝ DANH BẠ (<= 20 SỐ)
         // ==========================================
-        const MAX_CONTACTS_PER_PART = 20;
+        const CHUNK_SIZE = 20;
         let currentCityFilter = 'ALL';
-        let currentContactMode = 'CITY'; // 'CITY': Gộp theo khu vực + lọc trùng + chia ≤ 20 số | 'ORIGINAL': Chia từng tệp gốc ≤ 20 số
+        let currentContactMode = 'CITY'; // 'CITY' hoặc 'ORIGINAL'
         let currentContactCityFilter = 'ALL';
-        let activeContactParts = [];
-        let toastTimeout = null;
+        let toastTimer = null;
+        const expandedContactParts = new Set();
 
         function escapeHtml(str) {
-            return String(str)
+            return String(str || '')
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
@@ -1265,598 +1253,649 @@
 
         function showToast(message) {
             const toast = document.getElementById('toast');
-            const toastMsg = document.getElementById('toast-message');
-            toastMsg.textContent = message;
-            toast.classList.remove('translate-y-24', 'opacity-0');
-            
-            if (toastTimeout) clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toast.classList.add('translate-y-24', 'opacity-0');
-            }, 2500);
+            const msgEl = document.getElementById('toast-message');
+            if (!toast || !msgEl) return;
+
+            msgEl.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-3');
+            }, 2200);
         }
 
-        function copyText(text, successMessage = 'Đã sao chép vào bộ nhớ tạm!') {
+        // Sao chép an toàn tương thích iFrame, iOS Safari & Android Chrome
+        function copyText(text, successMsg) {
             try {
                 const textarea = document.createElement('textarea');
                 textarea.value = text;
+                textarea.setAttribute('readonly', '');
                 textarea.style.position = 'fixed';
-                textarea.style.opacity = '0';
+                textarea.style.top = '-9999px';
+                textarea.style.left = '-9999px';
                 document.body.appendChild(textarea);
+                textarea.focus();
                 textarea.select();
-                textarea.setSelectionRange(0, 99999);
-                document.execCommand('copy');
+                textarea.setSelectionRange(0, textarea.value.length);
+
+                const ok = document.execCommand('copy');
                 document.body.removeChild(textarea);
-                showToast(successMessage);
+
+                if (ok) {
+                    showToast(successMsg || 'Đã sao chép vào bộ nhớ tạm!');
+                } else if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text)
+                        .then(() => showToast(successMsg || 'Đã sao chép vào bộ nhớ tạm!'))
+                        .catch(() => showToast('Không thể sao chép tự động, vui lòng thử lại.'));
+                } else {
+                    showToast('Không thể sao chép tự động.');
+                }
             } catch (err) {
-                console.error('Lỗi sao chép:', err);
-                showToast('Không thể sao chép tự động, vui lòng bôi đen và copy thủ công.');
+                showToast('Lỗi khi sao chép dữ liệu.');
             }
         }
 
-        function downloadFile(fileName, content, mimeType = 'text/plain;charset=utf-8') {
+        function downloadFile(fileName, content, mimeType) {
             try {
                 const blob = new Blob([content], { type: mimeType });
                 const url = URL.createObjectURL(blob);
-                const link = document.createElement('a');
-                link.href = url;
-                link.download = fileName;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                URL.revokeObjectURL(url);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = fileName;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
                 showToast(`Đang tải xuống: ${fileName}`);
             } catch (err) {
-                console.error('Lỗi tải xuống:', err);
-                showToast('Có lỗi khi tạo tệp tải xuống.');
+                showToast('Lỗi khi tải tệp xuống.');
             }
         }
 
-        function parseVcfContacts(vcfText) {
-            const rawBlocks = vcfText
-                .split(/(?=BEGIN:VCARD)/g)
-                .map(b => b.trim())
-                .filter(b => b.startsWith('BEGIN:VCARD'));
-            const contacts = [];
-            rawBlocks.forEach(block => {
-                const fnMatch = block.match(/^FN:(.*)$/m);
-                const orgMatch = block.match(/^ORG:(.*)$/m);
-                const telMatch = block.match(/^TEL[^:]*:(.*)$/m);
-                const name = fnMatch
-                    ? fnMatch[1].trim()
-                    : (orgMatch ? orgMatch[1].replace(/;+$/, '').trim() : 'Không tên');
-                const phone = telMatch ? telMatch[1].trim() : '';
-                if (phone) {
-                    contacts.push({ name, phone, rawVcard: block });
+        // Tạo nội dung chuẩn vCard 3.0 từ mảng liên hệ
+        function buildVcardContent(contactList) {
+            return contactList.map(c => {
+                const lines = [
+                    'BEGIN:VCARD',
+                    'VERSION:3.0',
+                    `FN:${c.name}`,
+                    `N:;${c.name};;;`,
+                    `TEL;TYPE=CELL:${c.phone}`
+                ];
+                if (c.org) {
+                    lines.push(`ORG:${c.org}`);
+                }
+                lines.push('CATEGORIES:myContacts');
+                lines.push('END:VCARD');
+                return lines.join('\r\n');
+            }).join('\r\n') + '\r\n';
+        }
+
+        // Tạo các phần danh bạ theo Khu vực (lọc trùng SĐT, tối đa 20 số/phần)
+        function buildCityContactParts() {
+            const grouped = {};
+            const cityOrder = ['Buraydah', 'Jeddah', 'Riyadh', 'Dammam', 'Hofuf', 'Khobar'];
+
+            vcfFiles.forEach(file => {
+                if (!grouped[file.city]) {
+                    grouped[file.city] = { seen: new Set(), list: [] };
+                }
+                file.contacts.forEach(item => {
+                    const name = item[0] || 'Không tên';
+                    const phone = item[1] || '';
+                    const org = item[2] || '';
+                    const normalized = phone.replace(/[\s\-()]/g, '');
+                    if (!normalized || grouped[file.city].seen.has(normalized)) return;
+                    grouped[file.city].seen.add(normalized);
+                    grouped[file.city].list.push({ name, phone, org });
+                });
+            });
+
+            const orderedCities = [
+                ...cityOrder.filter(c => grouped[c]),
+                ...Object.keys(grouped).filter(c => !cityOrder.includes(c))
+            ];
+
+            const parts = [];
+            orderedCities.forEach(city => {
+                const list = grouped[city].list;
+                const totalChunks = Math.ceil(list.length / CHUNK_SIZE);
+                for (let i = 0; i < totalChunks; i++) {
+                    const slice = list.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
+                    const partNum = i + 1;
+                    parts.push({
+                        id: `city-${city.toLowerCase()}-${partNum}`,
+                        city: city,
+                        tag: city,
+                        title: `${city} ${partNum}`,
+                        fileName: `${city} ${partNum}.vcf`,
+                        contacts: slice,
+                        content: buildVcardContent(slice)
+                    });
                 }
             });
-            return contacts;
-        }
-
-        function getContactCity(tag) {
-            if (tag.startsWith('Buraydah')) return 'Buraydah';
-            if (tag.startsWith('Jeddah')) return 'Jeddah';
-            if (tag.startsWith('Riyadh')) return 'Riyadh';
-            if (tag.startsWith('Dammam')) return 'Dammam';
-            if (tag.startsWith('Hofuf')) return 'Hofuf';
-            if (tag.startsWith('Khobar')) return 'Khobar';
-            return tag;
-        }
-
-        // Tiền xử lý danh sách liên hệ cho từng tệp VCF
-        const parsedVcfFiles = vcfFiles.map(file => ({
-            ...file,
-            city: getContactCity(file.tag),
-            contacts: parseVcfContacts(file.content)
-        }));
-
-        // Chia danh bạ thành nhiều phần, mỗi phần không quá 20 số
-        function buildContactParts(mode) {
-            const parts = [];
-
-            if (mode === 'CITY') {
-                const cityOrder = ['Buraydah', 'Jeddah', 'Riyadh', 'Dammam', 'Hofuf', 'Khobar'];
-                const cityGroups = {};
-                const seenPhonesByCity = {};
-
-                parsedVcfFiles.forEach(file => {
-                    const city = file.city;
-                    if (!cityGroups[city]) {
-                        cityGroups[city] = [];
-                        seenPhonesByCity[city] = new Set();
-                    }
-                    file.contacts.forEach(contact => {
-                        // Lọc số trùng lặp trong cùng khu vực để danh bạ gọn gàng
-                        const normalizedPhone = contact.phone.replace(/[\s\-()]/g, '');
-                        if (!seenPhonesByCity[city].has(normalizedPhone)) {
-                            seenPhonesByCity[city].add(normalizedPhone);
-                            cityGroups[city].push(contact);
-                        }
-                    });
-                });
-
-                const orderedCities = [
-                    ...cityOrder.filter(c => cityGroups[c] && cityGroups[c].length > 0),
-                    ...Object.keys(cityGroups).filter(c => !cityOrder.includes(c))
-                ];
-
-                orderedCities.forEach(city => {
-                    const list = cityGroups[city];
-                    const totalParts = Math.ceil(list.length / MAX_CONTACTS_PER_PART);
-                    for (let i = 0; i < totalParts; i++) {
-                        const chunk = list.slice(i * MAX_CONTACTS_PER_PART, (i + 1) * MAX_CONTACTS_PER_PART);
-                        const partNum = i + 1;
-                        parts.push({
-                            id: `city-${city.toLowerCase()}-${partNum}`,
-                            title: `${city} ${partNum}`,
-                            fileName: `${city} ${partNum}.vcf`,
-                            city: city,
-                            tag: `${city} • Phần ${partNum}/${totalParts}`,
-                            contacts: chunk,
-                            content: chunk.map(c => c.rawVcard).join('\r\n')
-                        });
-                    }
-                });
-            } else {
-                parsedVcfFiles.forEach(file => {
-                    const baseName = file.fileName.replace(/\.vcf$/i, '');
-                    const list = file.contacts;
-                    const totalParts = Math.ceil(list.length / MAX_CONTACTS_PER_PART);
-                    for (let i = 0; i < totalParts; i++) {
-                        const chunk = list.slice(i * MAX_CONTACTS_PER_PART, (i + 1) * MAX_CONTACTS_PER_PART);
-                        const partNum = i + 1;
-                        const suffix = totalParts > 1 ? ` ${partNum}` : '';
-                        parts.push({
-                            id: `${file.id}-part-${partNum}`,
-                            title: `${baseName}${suffix}`,
-                            fileName: `${baseName}${suffix}.vcf`,
-                            city: file.city,
-                            tag: totalParts > 1 ? `${file.tag} • Phần ${partNum}/${totalParts}` : file.tag,
-                            contacts: chunk,
-                            content: chunk.map(c => c.rawVcard).join('\r\n')
-                        });
-                    }
-                });
-            }
-
             return parts;
         }
 
-        const contactPartsByCity = buildContactParts('CITY');
-        const contactPartsByOriginal = buildContactParts('ORIGINAL');
+        // Tạo các phần danh bạ theo Tệp gốc (tối đa 20 số/phần)
+        function buildOriginalContactParts() {
+            const parts = [];
+            vcfFiles.forEach(file => {
+                const list = file.contacts.map(item => ({
+                    name: item[0] || 'Không tên',
+                    phone: item[1] || '',
+                    org: item[2] || ''
+                }));
+                const baseName = file.fileName.replace(/\.vcf$/i, '');
+                const totalChunks = Math.ceil(list.length / CHUNK_SIZE);
+
+                for (let i = 0; i < totalChunks; i++) {
+                    const slice = list.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
+                    const partNum = i + 1;
+                    const suffix = totalChunks > 1 ? ` - Phần ${partNum}` : '';
+                    parts.push({
+                        id: `orig-${file.id}-${partNum}`,
+                        city: file.city,
+                        tag: file.city,
+                        title: `${baseName}${suffix}`,
+                        fileName: `${baseName}${suffix}.vcf`,
+                        contacts: slice,
+                        content: buildVcardContent(slice)
+                    });
+                }
+            });
+            return parts;
+        }
+
+        const cityContactParts = buildCityContactParts();
+        const originalContactParts = buildOriginalContactParts();
 
         function getCurrentContactParts() {
-            return currentContactMode === 'CITY' ? contactPartsByCity : contactPartsByOriginal;
+            return currentContactMode === 'CITY' ? cityContactParts : originalContactParts;
         }
 
-        function updateContactBadges() {
+        function parseProxyLine(line) {
+            const cleaned = line.replace(/^socks5:\/\//i, '').trim();
+            const colonIndex = cleaned.indexOf(':');
+            if (colonIndex === -1) {
+                return { host: cleaned, pass: '' };
+            }
+            return {
+                host: cleaned.slice(0, colonIndex),
+                pass: cleaned.slice(colonIndex + 1)
+            };
+        }
+
+        // ==========================================
+        // 5. ĐIỀU KHIỂN GIAO DIỆN & RENDER
+        // ==========================================
+        function updateBadges() {
+            const totalProxyFiles = proxyFiles.length;
+            const totalProxyLines = proxyFiles.reduce((sum, f) => sum + f.sanitizedLines.length, 0);
             const totalParts = getCurrentContactParts().length;
-            const desktopBadge = document.getElementById('tab-contacts-count');
-            const mobileBadge = document.getElementById('mobile-tab-contacts-count');
-            if (desktopBadge) desktopBadge.textContent = totalParts;
-            if (mobileBadge) mobileBadge.textContent = totalParts;
+            const totalApks = apkFiles.length;
+
+            const setTxt = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = val;
+            };
+
+            setTxt('tab-proxies-count', totalProxyFiles);
+            setTxt('mobile-tab-proxies-count', totalProxyFiles);
+            setTxt('total-proxies-count', totalProxyLines);
+
+            setTxt('tab-contacts-count', totalParts);
+            setTxt('mobile-tab-contacts-count', totalParts);
+
+            setTxt('tab-apks-count', totalApks);
+            setTxt('mobile-tab-apks-count', totalApks);
+            setTxt('total-apks-count', totalApks);
         }
 
-        // ==========================================
-        // 4. ĐIỀU KHIỂN GIAO DIỆN & RENDER
-        // ==========================================
-        function switchTab(tab) {
+        function switchTab(tabName) {
             const tabs = ['proxies', 'contacts', 'apks'];
+
             tabs.forEach(t => {
                 const section = document.getElementById(`section-${t}`);
                 const desktopBtn = document.getElementById(`tab-${t}`);
                 const mobileBtn = document.getElementById(`mobile-tab-${t}`);
-                const isActive = t === tab;
+                const isActive = t === tabName;
 
-                if (section) section.classList.toggle('hidden', !isActive);
+                if (section) {
+                    section.classList.toggle('hidden', !isActive);
+                }
+
                 if (desktopBtn) {
                     desktopBtn.className = isActive
-                        ? 'px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-600 shadow-sm'
-                        : 'px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
+                        ? 'px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-600 shadow-xs flex items-center gap-2'
+                        : 'px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 flex items-center gap-2';
                 }
+
                 if (mobileBtn) {
                     mobileBtn.className = isActive
                         ? 'flex flex-col items-center justify-center gap-1 text-indigo-600 font-semibold transition-colors active:bg-slate-50'
                         : 'flex flex-col items-center justify-center gap-1 text-slate-500 font-medium transition-colors active:bg-slate-50';
                 }
             });
+
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+        // ----- RENDER PROXY -----
         function setCityFilter(city) {
             currentCityFilter = city;
-            renderCityFilters();
+            renderProxyFilters();
             renderProxies();
         }
 
-        function renderCityFilters() {
+        function renderProxyFilters() {
             const container = document.getElementById('proxy-city-filters');
+            if (!container) return;
+
             const cities = ['ALL', ...proxyFiles.map(f => f.city)];
-            
             container.innerHTML = cities.map(city => {
                 const isActive = currentCityFilter === city;
-                const label = city === 'ALL' ? 'Tất cả (35)' : city;
+                const label = city === 'ALL' ? `Tất cả (${proxyFiles.length})` : city;
+                const activeClasses = isActive
+                    ? 'bg-indigo-600 text-white shadow-xs border-indigo-600'
+                    : 'bg-white text-slate-600 hover:text-slate-900 border-slate-200 hover:border-slate-300';
                 return `
-                    <button onclick="setCityFilter('${city}')" 
-                        class="px-4 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-all active:scale-95 ${
-                            isActive 
-                            ? 'bg-slate-900 text-white shadow-sm' 
-                            : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
-                        }">
-                        ${label}
+                    <button onclick="setCityFilter('${escapeHtml(city)}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border whitespace-nowrap transition-all active:scale-95 ${activeClasses}">
+                        ${escapeHtml(label)}
                     </button>
                 `;
             }).join('');
         }
 
+        function copyProxyHost(fileId, lineIdx) {
+            const file = proxyFiles.find(f => f.id === fileId);
+            if (!file || !file.sanitizedLines[lineIdx]) return;
+            const { host } = parseProxyLine(file.sanitizedLines[lineIdx]);
+            copyText(host, `Đã sao chép Host: ${host}`);
+        }
+
+        function copyProxyPass(fileId, lineIdx) {
+            const file = proxyFiles.find(f => f.id === fileId);
+            if (!file || !file.sanitizedLines[lineIdx]) return;
+            const { pass } = parseProxyLine(file.sanitizedLines[lineIdx]);
+            copyText(pass, `Đã sao chép Pass #${lineIdx + 1} (${file.city})`);
+        }
+
+        function copyProxyFile(fileId) {
+            const file = proxyFiles.find(f => f.id === fileId);
+            if (!file) return;
+            copyText(file.sanitizedLines.join('\n'), `Đã sao chép ${file.sanitizedLines.length} dòng proxy (${file.city})!`);
+        }
+
+        function downloadProxyFile(fileId) {
+            const file = proxyFiles.find(f => f.id === fileId);
+            if (!file) return;
+            downloadFile(file.fileName, file.sanitizedLines.join('\n'), 'text/plain;charset=utf-8');
+        }
+
+        function copyAllVisibleProxies() {
+            const visibleFiles = currentCityFilter === 'ALL'
+                ? proxyFiles
+                : proxyFiles.filter(f => f.city === currentCityFilter);
+            const allLines = visibleFiles.flatMap(f => f.sanitizedLines);
+            if (allLines.length === 0) {
+                showToast('Không có proxy nào để sao chép.');
+                return;
+            }
+            copyText(allLines.join('\n'), `Đã sao chép toàn bộ ${allLines.length} dòng proxy!`);
+        }
+
         function renderProxies() {
             const container = document.getElementById('proxies-container');
-            const filtered = currentCityFilter === 'ALL' 
-                ? proxyFiles 
+            if (!container) return;
+
+            const visibleFiles = currentCityFilter === 'ALL'
+                ? proxyFiles
                 : proxyFiles.filter(f => f.city === currentCityFilter);
 
-            container.innerHTML = filtered.map(file => {
-                return `
-                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
-                        <!-- Header thẻ tệp Proxy -->
-                        <div class="p-4 sm:px-5 sm:py-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div class="flex items-center gap-2 min-w-0">
-                                <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-700 text-xs font-bold uppercase tracking-wider shrink-0">
-                                    ${file.city}
-                                </span>
-                                <h3 class="font-semibold text-slate-900 text-sm sm:text-base truncate">${file.fileName}</h3>
-                                <span class="text-xs text-slate-500 shrink-0">(${file.sanitizedLines.length})</span>
+            container.innerHTML = visibleFiles.map(file => {
+                const linesHtml = file.sanitizedLines.map((line, idx) => {
+                    const { host, pass } = parseProxyLine(line);
+                    return `
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-bold text-slate-400 shrink-0">#${idx + 1}</span>
+                                <div class="flex items-center gap-2 flex-1 min-w-0 justify-end">
+                                    <span class="text-xs font-mono text-slate-700 truncate">${escapeHtml(host)}</span>
+                                    <button onclick="copyProxyHost('${file.id}', ${idx})" class="px-3 py-1.5 bg-white hover:bg-indigo-50 text-indigo-600 border border-indigo-200 rounded-lg text-xs font-semibold whitespace-nowrap active:scale-95 transition-all shrink-0">
+                                        Copy Host
+                                    </button>
+                                </div>
                             </div>
-                            <div class="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
-                                <button onclick="copyFileProxies('${file.id}')" class="justify-center px-3 py-2.5 sm:py-1.5 bg-white hover:bg-indigo-50 active:scale-95 text-indigo-600 border border-indigo-200 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 shadow-xs">
-                                    <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
-                                    </svg>
-                                    Sao chép tệp
+                            <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/70">
+                                <span class="text-[11px] font-mono text-slate-600 break-all leading-relaxed flex-1">${escapeHtml(pass)}</span>
+                                <button onclick="copyProxyPass('${file.id}', ${idx})" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold whitespace-nowrap active:scale-95 transition-all shrink-0 shadow-xs">
+                                    Copy Pass
                                 </button>
-                                <button onclick="downloadFileProxies('${file.id}')" class="justify-center px-3 py-2.5 sm:py-1.5 bg-slate-800 hover:bg-slate-900 active:scale-95 text-white rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 shadow-xs">
-                                    <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <article class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden flex flex-col">
+                        <div class="p-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 bg-slate-50/60">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700">${escapeHtml(file.city)}</span>
+                                    <span class="text-xs font-medium text-slate-500">${file.sanitizedLines.length} dòng</span>
+                                </div>
+                                <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1 truncate">${escapeHtml(file.fileName)}</h3>
+                            </div>
+                            <div class="flex items-center gap-2 w-full sm:w-auto">
+                                <button onclick="copyProxyFile('${file.id}')" class="flex-1 sm:flex-initial justify-center px-3 py-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-xl text-xs font-semibold flex items-center gap-1.5 active:scale-95 transition-all">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                    </svg>
+                                    <span>Copy tệp</span>
+                                </button>
+                                <button onclick="downloadProxyFile('${file.id}')" class="flex-1 sm:flex-initial justify-center px-3 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 active:scale-95 transition-all">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
                                     </svg>
-                                    Tải .TXT
+                                    <span>Tải .TXT</span>
                                 </button>
                             </div>
                         </div>
-
-                        <!-- Danh sách từng dòng Proxy -->
-                        <div class="divide-y divide-slate-100 max-h-96 overflow-y-auto">
-                            ${file.sanitizedLines.map((line, idx) => {
-                                const withoutScheme = line.replace(/^socks5:\/\//, '');
-                                const colonIndex = withoutScheme.indexOf(':');
-                                const hostPart = colonIndex !== -1 ? withoutScheme.slice(0, colonIndex) : withoutScheme;
-                                const passPart = colonIndex !== -1 ? withoutScheme.slice(colonIndex + 1) : '';
-                                return `
-                                <div class="px-4 sm:px-5 py-3.5 hover:bg-slate-50/80 transition-colors flex flex-col gap-2">
-                                    <div class="flex items-center justify-between gap-2">
-                                        <span class="text-xs font-bold text-slate-500">Proxy #${idx + 1}</span>
-                                        <button onclick="copyText('${line}', 'Đã sao chép cả dòng Proxy #${idx + 1}!')" 
-                                            class="text-[11px] font-medium text-slate-400 hover:text-indigo-600 transition-colors">
-                                            Sao chép cả dòng
-                                        </button>
-                                    </div>
-                                    
-                                    <!-- Phần 1: Host -->
-                                    <div class="flex items-center justify-between gap-2 bg-slate-100/80 px-3 py-2 rounded-xl border border-slate-200/70">
-                                        <div class="min-w-0 flex-1">
-                                            <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Host / Máy chủ</span>
-                                            <code class="block text-xs font-mono text-slate-800 truncate select-all">${hostPart}</code>
-                                        </div>
-                                        <button onclick="copyText('${hostPart}', 'Đã sao chép Host (#${idx + 1})!')" 
-                                            class="px-3 py-2 bg-white hover:bg-indigo-50 active:scale-95 text-indigo-600 border border-indigo-200 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 shrink-0 shadow-2xs">
-                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
-                                            </svg>
-                                            <span>Copy Host</span>
-                                        </button>
-                                    </div>
-
-                                    <!-- Phần 2: Password / Session -->
-                                    <div class="flex items-center justify-between gap-2 bg-slate-100/80 px-3 py-2 rounded-xl border border-slate-200/70">
-                                        <div class="min-w-0 flex-1">
-                                            <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Mật khẩu / Session</span>
-                                            <code class="block text-xs font-mono text-slate-800 truncate select-all">${passPart}</code>
-                                        </div>
-                                        <button onclick="copyText('${passPart}', 'Đã sao chép Mật khẩu (#${idx + 1})!')" 
-                                            class="px-3 py-2 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 shrink-0 shadow-2xs">
-                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
-                                            </svg>
-                                            <span>Copy Pass</span>
-                                        </button>
-                                    </div>
-                                </div>
-                                `;
-                            }).join('')}
+                        <div class="p-3 sm:p-4 space-y-2.5 max-h-[28rem] overflow-y-auto">
+                            ${linesHtml}
                         </div>
-                    </div>
+                    </article>
                 `;
             }).join('');
         }
 
-        function copyFileProxies(fileId) {
-            const file = proxyFiles.find(f => f.id === fileId);
-            if (file) {
-                copyText(file.sanitizedLines.join('\n'), `Đã sao chép ${file.sanitizedLines.length} proxy từ ${file.fileName}!`);
-            }
-        }
-
-        function downloadFileProxies(fileId) {
-            const file = proxyFiles.find(f => f.id === fileId);
-            if (file) {
-                downloadFile(file.fileName, file.sanitizedLines.join('\n'), 'text/plain;charset=utf-8');
-            }
-        }
-
-        function copyAllVisibleProxies() {
-            const filtered = currentCityFilter === 'ALL' 
-                ? proxyFiles 
-                : proxyFiles.filter(f => f.city === currentCityFilter);
-            const allLines = filtered.flatMap(f => f.sanitizedLines);
-            copyText(allLines.join('\n'), `Đã sao chép toàn bộ ${allLines.length} dòng Proxy đang hiển thị!`);
-        }
-
+        // ----- RENDER DANH BẠ -----
         function setContactMode(mode) {
             currentContactMode = mode;
-            const btnCity = document.getElementById('mode-contact-city');
-            const btnOriginal = document.getElementById('mode-contact-original');
+            currentContactCityFilter = 'ALL';
+            expandedContactParts.clear();
 
-            if (mode === 'CITY') {
-                btnCity.className = 'px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-blue-600 shadow-xs';
-                btnOriginal.className = 'px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900';
-            } else {
-                btnOriginal.className = 'px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-blue-600 shadow-xs';
-                btnCity.className = 'px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900';
+            const btnCity = document.getElementById('mode-contact-city');
+            const btnOrig = document.getElementById('mode-contact-original');
+            if (btnCity && btnOrig) {
+                if (mode === 'CITY') {
+                    btnCity.className = 'px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-blue-600 shadow-xs';
+                    btnOrig.className = 'px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900';
+                } else {
+                    btnOrig.className = 'px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-blue-600 shadow-xs';
+                    btnCity.className = 'px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900';
+                }
             }
 
-            updateContactBadges();
-            renderContactCityFilters();
+            updateBadges();
+            renderContactFilters();
             renderContacts();
         }
 
         function setContactCityFilter(city) {
             currentContactCityFilter = city;
-            renderContactCityFilters();
+            renderContactFilters();
             renderContacts();
         }
 
-        function renderContactCityFilters() {
+        function handleContactSearch() {
+            const input = document.getElementById('contact-search');
+            const clearBtn = document.getElementById('contact-search-clear');
+            if (input && clearBtn) {
+                clearBtn.classList.toggle('hidden', !input.value.trim());
+            }
+            renderContacts();
+        }
+
+        function clearContactSearch() {
+            const input = document.getElementById('contact-search');
+            const clearBtn = document.getElementById('contact-search-clear');
+            if (input) input.value = '';
+            if (clearBtn) clearBtn.classList.add('hidden');
+            renderContacts();
+        }
+
+        function renderContactFilters() {
             const container = document.getElementById('contact-city-filters');
-            const parts = getCurrentContactParts();
+            if (!container) return;
+
+            const allParts = getCurrentContactParts();
             const cityCounts = {};
-            parts.forEach(p => {
+            allParts.forEach(p => {
                 cityCounts[p.city] = (cityCounts[p.city] || 0) + 1;
             });
 
-            const cities = ['ALL', ...Object.keys(cityCounts)];
-            container.innerHTML = cities.map(city => {
+            const cityOrder = ['Buraydah', 'Jeddah', 'Riyadh', 'Dammam', 'Hofuf', 'Khobar'];
+            const availableCities = [
+                ...cityOrder.filter(c => cityCounts[c]),
+                ...Object.keys(cityCounts).filter(c => !cityOrder.includes(c))
+            ];
+
+            const buttons = ['ALL', ...availableCities];
+            container.innerHTML = buttons.map(city => {
                 const isActive = currentContactCityFilter === city;
                 const label = city === 'ALL'
-                    ? `Tất cả (${parts.length} phần)`
+                    ? `Tất cả (${allParts.length})`
                     : `${city} (${cityCounts[city]})`;
+                const activeClasses = isActive
+                    ? 'bg-blue-600 text-white shadow-xs border-blue-600'
+                    : 'bg-white text-slate-600 hover:text-slate-900 border-slate-200 hover:border-slate-300';
                 return `
-                    <button onclick="setContactCityFilter('${city}')" 
-                        class="px-4 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-all active:scale-95 ${
-                            isActive 
-                            ? 'bg-blue-600 text-white shadow-sm' 
-                            : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
-                        }">
-                        ${label}
+                    <button onclick="setContactCityFilter('${escapeHtml(city)}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border whitespace-nowrap transition-all active:scale-95 ${activeClasses}">
+                        ${escapeHtml(label)}
                     </button>
                 `;
             }).join('');
         }
 
+        function toggleContactPart(partId) {
+            if (expandedContactParts.has(partId)) {
+                expandedContactParts.delete(partId);
+            } else {
+                expandedContactParts.add(partId);
+            }
+            renderContacts();
+        }
+
+        function downloadContactPart(partId) {
+            const part = getCurrentContactParts().find(p => p.id === partId);
+            if (!part) return;
+            downloadFile(part.fileName, part.content, 'text/vcard;charset=utf-8');
+        }
+
+        function copyContactPhone(partId, contactIdx) {
+            const part = getCurrentContactParts().find(p => p.id === partId);
+            if (!part || !part.contacts[contactIdx]) return;
+            const c = part.contacts[contactIdx];
+            copyText(c.phone, `Đã sao chép SĐT: ${c.phone}`);
+        }
+
         function renderContacts() {
             const container = document.getElementById('contacts-container');
-            const query = (document.getElementById('contact-search').value || '').toLowerCase().trim();
-            let totalMatched = 0;
+            const totalContactsEl = document.getElementById('total-contacts-count');
+            const totalPartsEl = document.getElementById('total-parts-count');
+            const searchInput = document.getElementById('contact-search');
+            if (!container) return;
 
-            const baseParts = getCurrentContactParts().filter(part => 
-                currentContactCityFilter === 'ALL' || part.city === currentContactCityFilter
-            );
+            const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+            const allParts = getCurrentContactParts();
 
-            const filteredParts = baseParts.map(part => {
-                const partMetaMatch =
-                    part.title.toLowerCase().includes(query) ||
-                    part.fileName.toLowerCase().includes(query) ||
-                    part.tag.toLowerCase().includes(query);
+            const filteredParts = allParts
+                .filter(part => currentContactCityFilter === 'ALL' || part.city === currentContactCityFilter)
+                .map(part => {
+                    if (!query) {
+                        return { part, matchedContacts: part.contacts.map((c, idx) => ({ c, idx })) };
+                    }
+                    const partMatches =
+                        part.title.toLowerCase().includes(query) ||
+                        part.fileName.toLowerCase().includes(query) ||
+                        part.tag.toLowerCase().includes(query);
+                    const matchingContacts = part.contacts
+                        .map((c, idx) => ({ c, idx }))
+                        .filter(({ c }) =>
+                            c.name.toLowerCase().includes(query) ||
+                            c.phone.toLowerCase().includes(query)
+                        );
+                    if (partMatches) {
+                        return { part, matchedContacts: part.contacts.map((c, idx) => ({ c, idx })) };
+                    }
+                    if (matchingContacts.length > 0) {
+                        return { part, matchedContacts: matchingContacts };
+                    }
+                    return null;
+                })
+                .filter(Boolean);
 
-                const matchedContacts = (!query || partMetaMatch)
-                    ? part.contacts
-                    : part.contacts.filter(c =>
-                        c.name.toLowerCase().includes(query) ||
-                        c.phone.toLowerCase().includes(query)
-                    );
-
-                totalMatched += matchedContacts.length;
-                return { ...part, matchedContacts };
-            }).filter(part => part.matchedContacts.length > 0);
-
-            activeContactParts = filteredParts;
-            document.getElementById('total-contacts-count').textContent = totalMatched;
-            document.getElementById('total-parts-count').textContent = filteredParts.length;
+            const totalContactsShown = filteredParts.reduce((sum, item) => sum + item.matchedContacts.length, 0);
+            if (totalContactsEl) totalContactsEl.textContent = totalContactsShown;
+            if (totalPartsEl) totalPartsEl.textContent = filteredParts.length;
 
             if (filteredParts.length === 0) {
                 container.innerHTML = `
-                    <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center">
-                        <p class="text-slate-500 text-sm">Không tìm thấy liên hệ hoặc phần danh bạ nào khớp với từ khóa "<span class="font-semibold text-slate-800">${escapeHtml(query)}</span>".</p>
+                    <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center">
+                        <p class="text-slate-500 text-sm font-medium">Không tìm thấy phần danh bạ hoặc số điện thoại phù hợp.</p>
                     </div>
                 `;
                 return;
             }
 
-            container.innerHTML = filteredParts.map(part => `
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
-                    <!-- Header từng phần danh bạ (≤ 20 số) -->
-                    <div class="p-4 sm:p-5 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0 font-bold text-sm">
-                                ${part.matchedContacts.length}
-                            </div>
-                            <div class="min-w-0 flex-1">
-                                <h3 class="font-bold text-slate-900 text-sm sm:text-base truncate">${escapeHtml(part.title)}</h3>
-                                <div class="flex items-center gap-2 mt-0.5 flex-wrap">
-                                    <span class="text-xs font-medium text-blue-700 bg-blue-100/80 px-2 py-0.5 rounded-md">${escapeHtml(part.tag)}</span>
-                                    <span class="text-xs text-slate-500">• ${part.matchedContacts.length} số</span>
-                                </div>
-                            </div>
-                        </div>
+            container.innerHTML = filteredParts.map(({ part, matchedContacts }) => {
+                const isExpanded = Boolean(query) || expandedContactParts.has(part.id);
 
-                        <button onclick="downloadVcfFile('${part.id}')" class="w-full sm:w-auto justify-center px-4 py-2.5 bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition-all flex items-center gap-2 shrink-0">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-                            </svg>
-                            <span>Tải ${escapeHtml(part.fileName)}</span>
-                        </button>
-                    </div>
-
-                    <!-- Bảng xem trước danh bạ (tối đa 20 số) -->
-                    <div class="divide-y divide-slate-100 max-h-64 overflow-y-auto">
-                        ${part.matchedContacts.map((contact, idx) => `
-                            <div class="px-4 sm:px-5 py-3 sm:py-2.5 hover:bg-slate-50 transition-colors flex items-center justify-between gap-3">
-                                <div class="min-w-0 flex-1 flex items-start gap-2.5">
-                                    <span class="text-[11px] font-mono text-slate-400 pt-0.5 w-5 shrink-0">${idx + 1}.</span>
+                const listHtml = isExpanded
+                    ? `
+                        <div class="border-t border-slate-100 divide-y divide-slate-100 max-h-72 overflow-y-auto bg-white">
+                            ${matchedContacts.map(({ c, idx }) => `
+                                <div class="px-4 py-2.5 flex items-center justify-between gap-3 hover:bg-slate-50 transition-colors">
                                     <div class="min-w-0 flex-1">
-                                        <p class="text-sm font-medium text-slate-800 truncate">${escapeHtml(contact.name)}</p>
-                                        <p class="text-xs font-mono text-slate-500 mt-0.5">${escapeHtml(contact.phone)}</p>
+                                        <p class="text-xs sm:text-sm font-semibold text-slate-800 truncate">${escapeHtml(c.name)}</p>
+                                        <p class="text-xs font-mono text-slate-500 mt-0.5">${escapeHtml(c.phone)}</p>
                                     </div>
+                                    <button onclick="copyContactPhone('${part.id}', ${idx})" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-600 text-xs font-semibold whitespace-nowrap active:scale-95 transition-all shrink-0">
+                                        Copy SĐT
+                                    </button>
                                 </div>
-                                <button onclick="copyText('${contact.phone}', 'Đã sao chép số: ${contact.phone}')" 
-                                    class="px-3 py-2 sm:px-2.5 sm:py-1 text-xs font-semibold text-blue-600 bg-blue-50/70 sm:bg-transparent sm:text-slate-600 hover:text-blue-600 hover:bg-blue-50 active:scale-95 border border-blue-200/70 sm:border-slate-200 rounded-xl sm:rounded-lg transition-all shrink-0">
-                                    Sao chép
+                            `).join('')}
+                        </div>
+                    `
+                    : '';
+
+                return `
+                    <article class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden flex flex-col">
+                        <div class="p-4 flex flex-col gap-3">
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-100">${escapeHtml(part.tag)}</span>
+                                    <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">${part.contacts.length} số</span>
+                                </div>
+                                <h3 class="text-base font-bold text-slate-900 mt-1.5 truncate">${escapeHtml(part.title)}</h3>
+                                <p class="text-xs text-slate-400 truncate">${escapeHtml(part.fileName)}</p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="toggleContactPart('${part.id}')" class="px-3 py-2.5 bg-slate-100 hover:bg-slate-200/80 text-slate-700 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all">
+                                    <svg class="w-4 h-4 transition-transform ${isExpanded ? 'rotate-180' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                    <span>${isExpanded ? 'Thu gọn' : `Xem (${matchedContacts.length} số)`}</span>
+                                </button>
+                                <button onclick="downloadContactPart('${part.id}')" class="px-3 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 shadow-xs active:scale-[0.98] transition-all">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                                    </svg>
+                                    <span>Tải .VCF</span>
                                 </button>
                             </div>
-                        `).join('')}
-                    </div>
-                </div>
-            `).join('');
+                        </div>
+                        ${listHtml}
+                    </article>
+                `;
+            }).join('');
         }
 
-        function downloadVcfFile(partId) {
-            const part = getCurrentContactParts().find(p => p.id === partId);
-            if (part) {
-                downloadFile(part.fileName, part.content, 'text/vcard;charset=utf-8');
-            }
-        }
-
-        // Kiểm tra link APK đã được người dùng cấu hình hay chưa
-        function isValidApkUrl(url) {
-            return Boolean(url && /^https?:\/\//i.test(url.trim()));
+        // ----- RENDER APK -----
+        function copyApkLink(apkId) {
+            const apk = apkFiles.find(a => a.id === apkId);
+            if (!apk) return;
+            copyText(apk.downloadUrl, `Đã sao chép link tải ${apk.name}!`);
         }
 
         function renderApks() {
             const container = document.getElementById('apks-container');
-            const totalCount = apkFiles.length;
-
-            const desktopBadge = document.getElementById('tab-apks-count');
-            const mobileBadge = document.getElementById('mobile-tab-apks-count');
-            const totalLabel = document.getElementById('total-apks-count');
-            if (desktopBadge) desktopBadge.textContent = totalCount;
-            if (mobileBadge) mobileBadge.textContent = totalCount;
-            if (totalLabel) totalLabel.textContent = totalCount;
+            if (!container) return;
 
             container.innerHTML = apkFiles.map(apk => {
-                const ready = isValidApkUrl(apk.downloadUrl);
+                const isReady = apk.downloadUrl && apk.downloadUrl.startsWith('http');
+                const statusBadge = isReady
+                    ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Sẵn sàng</span>'
+                    : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">Chưa gắn link</span>';
+
                 return `
-                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between">
-                        <div class="p-4 sm:p-5 space-y-3">
+                    <article class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5 flex flex-col justify-between gap-4">
+                        <div class="space-y-3">
                             <div class="flex items-start justify-between gap-3">
-                                <div class="flex items-center gap-3 min-w-0">
-                                    <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
-                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
-                                        </svg>
-                                    </div>
-                                    <div class="min-w-0">
-                                        <h3 class="font-bold text-slate-900 text-sm sm:text-base truncate">${escapeHtml(apk.name)}</h3>
-                                        <p class="text-xs font-mono text-slate-500 truncate">${escapeHtml(apk.fileName)}</p>
-                                    </div>
+                                <div class="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                                    </svg>
                                 </div>
-                                <span class="px-2 py-1 rounded-lg text-[11px] font-semibold shrink-0 ${
-                                    ready
-                                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                    : 'bg-amber-50 text-amber-700 border border-amber-200'
-                                }">
-                                    ${ready ? 'Sẵn sàng' : 'Chưa gắn link'}
-                                </span>
+                                ${statusBadge}
                             </div>
-
-                            <div class="flex items-center gap-2 flex-wrap">
-                                <span class="text-xs font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg">${escapeHtml(apk.version)}</span>
-                                <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">${escapeHtml(apk.size)}</span>
+                            <div>
+                                <h3 class="text-base sm:text-lg font-bold text-slate-900">${escapeHtml(apk.name)}</h3>
+                                <div class="flex flex-wrap items-center gap-2 mt-1 text-xs text-slate-500">
+                                    <span class="px-2 py-0.5 rounded-md bg-slate-100 font-semibold text-slate-700">${escapeHtml(apk.version)}</span>
+                                    <span>•</span>
+                                    <span>${escapeHtml(apk.size)}</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">${escapeHtml(apk.description)}</p>
+                                <p class="text-[11px] font-mono text-slate-400 mt-2 break-all">${escapeHtml(apk.fileName)}</p>
                             </div>
-
-                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${escapeHtml(apk.description)}</p>
                         </div>
 
-                        <div class="px-4 sm:px-5 py-3.5 bg-slate-50 border-t border-slate-200 grid grid-cols-5 gap-2">
-                            <button onclick="handleApkDownload('${apk.id}')" class="col-span-3 justify-center px-3 py-2.5 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition-all flex items-center gap-1.5">
-                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div class="grid grid-cols-2 gap-2 pt-3 border-t border-slate-100">
+                            <a href="${escapeHtml(apk.downloadUrl)}" target="_blank" rel="noopener noreferrer" download class="px-3 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 shadow-xs active:scale-[0.98] transition-all">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
                                 </svg>
                                 <span>Tải APK</span>
-                            </button>
-                            <button onclick="copyApkLink('${apk.id}')" class="col-span-2 justify-center px-3 py-2.5 bg-white hover:bg-slate-100 active:scale-[0.98] text-slate-700 border border-slate-200 text-xs sm:text-sm font-semibold rounded-xl transition-all flex items-center gap-1.5">
-                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            </a>
+                            <button onclick="copyApkLink('${apk.id}')" class="px-3 py-2.5 bg-slate-100 hover:bg-slate-200/80 text-slate-700 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
                                 </svg>
                                 <span>Copy link</span>
                             </button>
                         </div>
-                    </div>
+                    </article>
                 `;
             }).join('');
         }
 
-        function handleApkDownload(apkId) {
-            const apk = apkFiles.find(a => a.id === apkId);
-            if (!apk) return;
-
-            if (!isValidApkUrl(apk.downloadUrl)) {
-                showToast('Chưa gắn link! Hãy dán link GitHub Releases vào mục apkFiles trong index.html.');
-                return;
-            }
-
+        // ==========================================
+        // 6. KHỞI TẠO TRANG WEB
+        // ==========================================
+        function initApp() {
             try {
-                const link = document.createElement('a');
-                link.href = apk.downloadUrl.trim();
-                link.target = '_blank';
-                link.rel = 'noopener noreferrer';
-                link.download = apk.fileName;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                showToast(`Đang bắt đầu tải xuống: ${apk.fileName}`);
+                updateBadges();
+                renderProxyFilters();
+                renderProxies();
+                renderContactFilters();
+                renderContacts();
+                renderApks();
             } catch (err) {
-                console.error('Lỗi tải APK:', err);
-                showToast('Không thể mở link tải, bạn hãy thử bấm Copy link.');
+                console.error('Lỗi khởi tạo giao diện:', err);
             }
         }
 
-        function copyApkLink(apkId) {
-            const apk = apkFiles.find(a => a.id === apkId);
-            if (!apk) return;
-
-            if (!isValidApkUrl(apk.downloadUrl)) {
-                showToast('Chưa gắn link tải cho tệp APK này!');
-                return;
-            }
-            copyText(apk.downloadUrl.trim(), `Đã sao chép link tải: ${apk.fileName}`);
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
         }
-
-        // Khởi tạo giao diện khi tải trang
-        window.addEventListener('DOMContentLoaded', () => {
-            renderCityFilters();
-            renderProxies();
-            updateContactBadges();
-            renderContactCityFilters();
-            renderContacts();
-            renderApks();
-        });
     </script>
 </body>
 </html>

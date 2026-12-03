@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
+    <style id="custom-styles">
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             -webkit-tap-highlight-color: transparent;
@@ -51,7 +51,7 @@
             <nav class="hidden md:flex items-center gap-1 p-1 bg-slate-100 rounded-xl border border-slate-200/60">
                 <button id="tab-proxies" onclick="switchTab('proxies')" class="px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-600 shadow-xs flex items-center gap-2">
                     <span>Proxy</span>
-                    <span id="tab-proxies-count" class="px-2 py-0.5 rounded-full text-xs bg-indigo-50 text-indigo-600">5</span>
+                    <span id="tab-proxies-count" class="px-2 py-0.5 rounded-full text-xs bg-indigo-50 text-indigo-600">6</span>
                 </button>
                 <button id="tab-contacts" onclick="switchTab('contacts')" class="px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 flex items-center gap-2">
                     <span>Danh Bạ</span>
@@ -76,15 +76,17 @@
             <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-xs space-y-3">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                        <h2 class="text-base sm:text-lg font-bold text-slate-900">Danh Sách Proxy (<span id="total-proxies-count">35</span> dòng)</h2>
-                        <p class="text-xs text-slate-500 mt-0.5">Tách sẵn Host và Pass/Session để bấm sao chép từng phần tiện lợi.</p>
+                        <h2 class="text-base sm:text-lg font-bold text-slate-900">Danh Sách Proxy (<span id="total-proxies-count">335</span> dòng)</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Tách sẵn Host và Pass/Session để bấm sao chép từng phần tiện lợi (tự động lọc trùng).</p>
                     </div>
-                    <button onclick="copyAllVisibleProxies()" class="w-full sm:w-auto px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 shadow-xs active:scale-[0.98] transition-all">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
-                        </svg>
-                        <span>Sao chép tất cả đang hiển thị</span>
-                    </button>
+                    <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                        <button onclick="copyAllVisibleProxies()" class="w-full sm:w-auto px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 shadow-xs active:scale-[0.98] transition-all">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            </svg>
+                            <span>Sao chép tất cả</span>
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Bộ lọc thành phố cuộn ngang -->
@@ -168,7 +170,7 @@
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
                     </svg>
-                    <span id="mobile-tab-proxies-count" class="absolute -top-1.5 -right-3.5 px-1.5 min-w-[18px] h-[18px] rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center">5</span>
+                    <span id="mobile-tab-proxies-count" class="absolute -top-1.5 -right-3.5 px-1.5 min-w-[18px] h-[18px] rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center">6</span>
                 </div>
                 <span class="text-[11px]">Proxy</span>
             </button>
@@ -199,7 +201,7 @@
     <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200 max-w-[92vw]">
         <div class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2">
             <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
             </svg>
             <span id="toast-message" class="truncate">Đã sao chép!</span>
         </div>
@@ -207,11 +209,11 @@
 
     <script>
         // ==========================================
-        // 1. DỮ LIỆU PROXY (ĐÃ XÓA CỔNG & TÊN ĐĂNG NHẬP)
+        // 1. DỮ LIỆU PROXY (ĐÃ XÓA CỔNG, TÊN ĐĂNG NHẬP & LỌC TRÙNG)
         // ==========================================
         const PROXY_HOST = 'core-residential.evomi.com';
 
-        const proxyFiles = [
+        const rawProxyFiles = [
             {
                 id: 'proxy-jeddah',
                 city: 'Jeddah',
@@ -226,7 +228,57 @@
                     'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-T9IT2N7IW_lifetime-1440',
                     'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-AP4B2DBSF_lifetime-1440',
                     'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-WGKXW2WNF_lifetime-1440',
-                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-H1WH0VEIG_lifetime-1440'
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-H1WH0VEIG_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-T1U2S6XGO_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-RPNSYGYH4_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-Q12NG3WP4_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-5675IFDXO_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-19K1SHAPD_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-Z52Y3VNNU_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-HDCCPY3OB_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-16A6T2UC5_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-0D0B1RF74_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-3D5LQITB5_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-FKAJURGR9_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-1RYAW9JVT_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-I78HJ98SA_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-GETKEK87R_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-FASN8I2N9_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-9LIG5U4FP_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-Q0TMLF6GL_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-ETAF57DNP_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-T2PYYOSDA_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-UJVZAUSR7_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-7SER6KGAN_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-8WX7J1IB7_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-MFRN38UM7_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-R50KNKHSY_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-KTS7YZ5RK_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-Z9AB6F735_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-830IE8HRU_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-MMG95X8WF_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-8F831T1I4_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-Y9WC7K2CR_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-76B0UCXA4_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-KIA7711Y7_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-6SBHOYUH8_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-2S4PVBLRD_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-RFKV1085G_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-SN0KLCKN4_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-UHB5CX3S6_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-L0AI6FE4Y_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-GY8HYSIWZ_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-A9H5L77EI_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-SS1CM4992_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-EU770Z16C_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-Z7SYGNC7O_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-1NM4F1A5I_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-SS67MYS8D_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-1UDZ79H7B_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-1LRQ90LLY_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-9MYQ2ZLMG_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-TQ2W3RTOC_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-jeddah_session-OOKVWRA90_lifetime-1440'
                 ]
             },
             {
@@ -243,7 +295,57 @@
                     'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-05AIARU7K_lifetime-1440',
                     'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-L1JKYNLS9_lifetime-1440',
                     'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-ALIHV2FE8_lifetime-1440',
-                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-ZO3ROVJLB_lifetime-1440'
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-ZO3ROVJLB_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-9UG7T163Q_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-0X71Q7H6V_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-9CIPEOQT3_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-WOZKYMMFG_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-MLOHXJ7RO_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-6EEQKT2Y0_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-TEL0AN0AO_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-V7PDJYTXM_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-WOC8M0ESI_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-WONPDOSFE_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-JMV0CX1KM_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-8X31CUOR8_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-S0GHHJLP3_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-LAW1HUZFJ_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-J31X5KKTS_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-VAXQVCAOD_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-KB1RV0XJD_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-7B5QPAMR0_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-9AZFTGTKX_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-S54SW0IS5_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-DI2IAVHME_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-W1AICERDN_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-EXQZWV6V0_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-7E2LHCERA_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-A5ZUQAY78_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-5RX6OYTEV_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-TPKFNPDOW_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-3IME63H9M_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-48PTF5U6U_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-G5SNQOUVF_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-V4MZDHU7J_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-O00MSYAPB_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-6W9JGJ2A5_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-IX4NRL60U_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-WGQVWBD8U_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-YN9XZYB14_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-1W4M7LIR2_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-FWX29MEV0_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-XW025M0C3_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-95QUWB2RN_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-AE8B2W4R5_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-24JVYPSZS_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-M1PJJSNIM_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-3NVKBLBEX_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-J8UCCG4D9_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-Y17CHKUTV_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-EX8UP15WZ_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-3T14R3IO9_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-KODJ21A6P_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-riyadh_session-DZK8JA3J4_lifetime-1440'
                 ]
             },
             {
@@ -255,7 +357,57 @@
                     'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-R8CTF6LRZ_lifetime-1440',
                     'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-4A4JWX2KV_lifetime-1440',
                     'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-3UV3VO0EC_lifetime-1440',
-                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-TSER0NXX8_lifetime-1440'
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-TSER0NXX8_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-QBJD4C6QL_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-7VW21XZST_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-EI4UY1MX1_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-PVZXRWS09_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-979GUMM46_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-LUHT6WT7J_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-K0V9HDNH6_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-ALMEG3W1Z_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-FPY9PREVJ_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-FY3UK3VUO_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-QCB2PVHA4_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-XNN9GS5IN_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-3WPNY2JLF_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-H4VFB5FCU_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-K9VLFE631_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-C0QBUIE16_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-48MBH4SON_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-9G60A3EZK_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-93XD0HM6Q_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-VO8W08IQK_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-5LE6YN6IW_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-EHYGMCISA_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-1GA5A500W_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-P0ZFVWL01_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-XOTFLE8VA_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-V3PBFS78Z_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-JVLHREP53_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-Q5IVK6N75_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-UZX7OP81M_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-QHZ8Z91BV_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-A5FLTPAE9_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-O1BLQSBIS_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-CQPV38DLM_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-H2LC3AGGL_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-VD61VO2D7_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-H93VGLHFT_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-6WDJA5SQX_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-SIYNKNKNG_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-6UEHLL0YV_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-YFYY49P21_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-RB2UTPXC7_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-LJVENT2O5_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-MECWRLCUL_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-LOFLJOE3V_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-3KKR9VSVB_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-FAU6SGDPY_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-IEZFBHOEP_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-CE4MDAO7K_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-LFV2LNJRX_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-buraidah_session-6ZHWS59CH_lifetime-1440'
                 ]
             },
             {
@@ -267,7 +419,57 @@
                     'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-TLRNNILMT_lifetime-1440',
                     'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-D149KVJBC_lifetime-1440',
                     'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-RKY5P7QPM_lifetime-1440',
-                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-C86348OA5_lifetime-1440'
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-C86348OA5_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-W0F2PM4GN_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-JW3A33LP9_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-07MLTSTSL_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-DLC167AEC_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-UTJ9PQUDK_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-4P8D3RUZV_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-0P77BJ4IR_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-NOR9OKAJX_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-926589H1A_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-XCEGE7WHT_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-IPTDL60SB_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-TX5DIY7CH_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-W3VVKST4U_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-M3DK9P4C9_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-2SXL8G6K3_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-59900M2IP_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-BIVK1JXT2_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-QIK55Z2LK_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-V2QV8WS2N_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-FST25HFS0_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-PQ8IPC481_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-KRJOEF0F5_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-FGJ9CG5U4_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-XBQL3NEYN_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-83QZX10LL_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-EIEYKG40F_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-JCCXSMLUO_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-UQEUCEHJI_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-VIDV8HAAI_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-MCIG01GHV_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-CBVS4O4LJ_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-CFABDKRHY_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-IU4NXACOU_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-2UNSYLZSE_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-805XOPCI5_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-GJHEL3VUE_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-FF4OZZDJI_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-EOZ9TTA2C_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-HOCV2CDJJ_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-ISF4BQQR7_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-GCQR20E48_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-UW56N0RN5_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-ADVFS3CCV_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-JUYPCS9DD_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-9WBNY2KQH_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-D5MCFRSAZ_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-727AZHSPO_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-28LM5FPTP_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-F9UUP757J_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-dammam_session-JTDKTN97T_lifetime-1440'
                 ]
             },
             {
@@ -279,17 +481,141 @@
                     'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-OY93LN2Q2_lifetime-1440',
                     'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-AFJBJAMMY_lifetime-1440',
                     'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-0WKGIPALT_lifetime-1440',
-                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-KZHXO06J6_lifetime-1440'
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-KZHXO06J6_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-WSK3Y38UF_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-MB9CDPIPO_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-693ML2U23_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-G9EHL34P7_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-J55YHQPA1_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-UGUY10AFT_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-XDKYVOIOJ_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-1NR76TFYZ_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-4U2GIIC73_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-5A62QRP06_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-V51USCN26_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-O6AUK6K1D_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-HH1HLBFVG_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-RW5BJYVFA_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-USOBLDSEB_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-30JOA51AO_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-IRLY5VRXK_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-UWHHOGUPK_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-HGY14MJ6A_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-55O2TEL5U_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-KRHB2U548_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-LFEIPY5XR_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-048VPXHU8_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-C6L3XBO4M_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-V6BTXSUX7_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-NWIJASRA5_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-601Y19VWL_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-R5ET2S23C_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-K8HOYJAOY_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-53WT1TV5J_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-77RA55052_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-LJIVU8OEA_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-ZHXVCS777_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-PPX4ZZ7ZJ_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-3243EQJRZ_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-4DFULCR6E_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-ISXJO9TUL_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-FHAIZ8QF8_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-S9VZ52DW0_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-YK7M5X6OR_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-OB4KSEP4Z_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-YAJYMQWCE_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-DPXVKTDIS_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-5UIBJKA0S_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-509LYGE6F_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-VLX3Z2VDF_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-MX6KLMOBL_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-QAY3KLZ1L_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-JXSKY2FBY_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-khobar_session-OTBSQHXE5_lifetime-1440'
+                ]
+            },
+            {
+                id: 'proxy-abha',
+                city: 'Abha',
+                fileName: 'proxy mới abha.txt',
+                sessions: [
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-AJVWL2H8J_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-NOVJ2WCEK_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-I6L5LNV9C_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-S92XU0AC0_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-L3MCB7OLE_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-DILL7E24P_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-IEBYXY8RR_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-MLYGDJ9FS_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-6DE28PMI8_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-330W4C2CK_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-IT9OG6CUE_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-DS8IKLQ6W_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-FWTN9BY7U_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-SR33NR1IS_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-ZZVQHH07T_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-POQU5JWKK_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-NSPW0I0P4_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-ATUNVYX5F_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-ID801EG36_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-N09N6PLXE_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-3SFSH747T_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-SAQZ31R2S_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-JCCMYWU8F_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-233C1MAVT_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-X5S0QNECD_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-G6VT5OM08_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-DJKSQUR7W_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-3NADIBR61_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-2B9B0GSB5_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-R44T42M4X_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-UHUKNT5Z2_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-DO612S0TX_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-R03A2MP97_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-I1JEENHC5_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-JCB2Q5P0W_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-NQDFZC88U_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-J8EBVR62J_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-04E4MISDG_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-JNNEE5YOC_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-ISUM5Q8JH_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-19ID2PZFH_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-3LI1HQSKQ_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-NI9KWVFFO_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-11E4RF8DJ_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-XBI3EIXRU_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-LQ2TIJSRU_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-OP5RILK4D_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-U2Z63ISHZ_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-ZG44ZYEKL_lifetime-1440',
+                    'nPb777rC94hafpzJnk2G_country-SA_city-abha_session-P069HH93P_lifetime-1440'
                 ]
             }
-        ].map(f => ({
-            ...f,
-            sanitizedLines: f.sessions.map(pass => `socks5://${PROXY_HOST}:${pass}`)
-        }));
+        ];
+
+        // Tự động loại bỏ mọi dòng Proxy trùng lặp khi khởi tạo danh sách
+        const seenInitialProxies = new Set();
+        const proxyFiles = rawProxyFiles.map(f => {
+            const uniqueSessions = [];
+            f.sessions.forEach(pass => {
+                const key = `${PROXY_HOST}:${pass}`.toLowerCase();
+                if (!seenInitialProxies.has(key)) {
+                    seenInitialProxies.add(key);
+                    uniqueSessions.push(pass);
+                }
+            });
+            return {
+                ...f,
+                sessions: uniqueSessions,
+                sanitizedLines: uniqueSessions.map(pass => `socks5://${PROXY_HOST}:${pass}`)
+            };
+        });
 
         // ==========================================
-        // 2. DỮ LIỆU 17 TỆP DANH BẠ (.VCF)
+        // 2. DỮ LIỆU DANH BẠ (.VCF) & ỨNG DỤNG APK
         // ==========================================
+        const CHUNK_SIZE = 20;
+
         const vcfFiles = [
             {
                 id: 'vcf-250-jeddah',
@@ -1205,12 +1531,179 @@
                     ["‏شركة ابو فارس 250 Riyadh 24/4", "+966531812801", "‏شركة ابو فارس"],
                     ["نشاط Riyadh 200.7.6", "+966577593153", "نشاط"]
                 ]
+            },
+            {
+                id: 'vcf-dammam-clean-2',
+                city: 'Dammam',
+                fileName: 'dammam-clean_2.vcf',
+                contacts: [
+                    ["500.2 Dammam 9.6", "+966577803983"],
+                    ["حمودي 21.6.250. Dammam", "+966500943237"],
+                    [". Sudan Dammam Âm Binh 240.22.6", "+966506089878"],
+                    ["Damm 500/2", "+966534472999"],
+                    ["A Dammam Xe Máy 250.30.6", "+966548516348"],
+                    ["Abdulhakeem .1 Hour 500.dammam 9.7", "+966509019212"],
+                    ["Dammam 500 .11.7", "+966547977222"],
+                    ["250.1 Dammam 16.6", "+966509997339"],
+                    ["250.1 Dammam 6.6", "+966504911658"],
+                    ["300.1 Dammam 14.6", "+966543306798"]
+                ]
+            },
+            {
+                id: 'vcf-khobar-clean-2',
+                city: 'Khobar',
+                fileName: 'khobar-clean_2.vcf',
+                contacts: [
+                    ["250 Khobar 1.12", "+966507682530"],
+                    ["300.1 Khobar 14.6", "+966565535556"],
+                    ["250.1 Khobar 4.6", "+966503505798"],
+                    ["250.1 Khobar 16.6", "+966568117555"],
+                    ["250 Khobar 27.11", "+966554702048"]
+                ]
+            },
+            {
+                id: 'vcf-hofu-clean-2',
+                city: 'Hofuf',
+                fileName: 'hofu-clean_2.vcf',
+                contacts: [
+                    ["Già 250 Hofu", "+966545449401"],
+                    ["250.1 Hufu 25.7", "+966548252349"],
+                    ["250.1 Hofu 19.6", "+966564727172"],
+                    ["250.1 Hofu 6.6", "+966503022995"],
+                    ["250.1 Hofu 27.8", "+966558366147"],
+                    ["250.1 Hofu 6.6", "+966567913398"],
+                    ["500.2 Hofu 30.12", "+966542338095"],
+                    ["Hofu Ah 300", "+966562044111"],
+                    ["Hofu 200", "+966554651033"],
+                    ["sjad45010 Hofu 300 H", "+966541323247"],
+                    ["300 Hofu Già", "+966555519695"],
+                    ["250 Hofuf 26.11", "+966505600134"],
+                    ["250 Hofu 27.11", "+966507300493"],
+                    ["250 Hofu 27.11", "+966544744311"],
+                    ["250 Hofuf 28.11", "+966557947569"],
+                    ["300 Hofu 29.11", "+966566963340"],
+                    ["300 Hofu 29.11", "+966501151400"],
+                    ["250 Hofu 29.11", "+966503200333"],
+                    ["250 Hofu 29.11", "+966503177977"],
+                    ["250 Hofu 29.11", "+966503911061"],
+                    ["250 Hofu 29.11", "+966596603126"],
+                    ["250 Hofu 29.11", "+966569792961"]
+                ]
+            },
+            {
+                id: 'vcf-riyadh-clean-2',
+                city: 'Riyadh',
+                fileName: 'riyadh-clean_2.vcf',
+                contacts: [
+                    ["Mohamed Khalil Riyadh 200", "+966536146131", "Mohamed Khalil"],
+                    ["200.1 Riyadh", "+966569756868"],
+                    ["400.2 Riyadh 8.6", "+966595266762"],
+                    ["200.1 Già Riyadh", "+966555250417"],
+                    [". 200 Riyadh", "+966506041117"],
+                    ["وليد الحربي:(🤍 Riyadh Mới 250.1 Muốn Kéo Ngoài Nha", "+966558386857"],
+                    ["سرداش Riyadh 10.7.200", "+93730375227", "سرداش"],
+                    ["بدون 200.11.7 Riyadh", "+966562000818", "بدون"],
+                    ["200.1 Riyadh 2.5", "+966543330361"],
+                    ["3.6. 200.Riyadh", "+966558990419"],
+                    ["250.1 Riyadh 10.8", "+966508811162"],
+                    ["250.1 Riyadh 25.6", "+966566710401", "Badran"],
+                    ["200.1 Riyadh 6.6", "+966563434730", "Noname"],
+                    ["200.1 Riyadh 7.6", "+967772415441"],
+                    ["200.1 Riyadh 21.7", "+966572726066"],
+                    ["200.1 Già Riyadh", "+966553987843", "youssif"],
+                    ["200.1 Riyadh 3.6", "+966538383191"],
+                    ["200.1 Riyadh 3.6", "+966582128898"],
+                    ["200.1 Riyadh 3.6", "+966549579702"],
+                    ["200.1 Riyadh 9.7", "+966547470847"],
+                    ["250.1 Riyadh 1.6", "+966592806034"],
+                    ["250.1 Riyadh 13.6", "+966536944941"]
+                ]
+            },
+            {
+                id: 'vcf-buraydah-clean-2',
+                city: 'Buraydah',
+                fileName: 'buraydah-clean_2.vcf',
+                contacts: [
+                    ["300 Buraydah", "+966538976597"],
+                    ["250 Buraydah 3.12", "+966550541669"],
+                    ["Buraydah 300.9.5", "+966533838584"],
+                    ["Buraydha 230", "+966560559079"],
+                    ["300.1 Buraydah 24.5", "+966544455965"],
+                    ["ابوزياد 30.5.250.buraydah", "+966553410036"],
+                    ["Yousef 250 . Buraydah", "+966503201107"],
+                    ["300.1 Buraydah 7.6", "+966537531841"],
+                    ["300.1 Buraydah", "+966500150065", "Mohammad oreni"],
+                    ["300.1 Buraydah 27.6", "+966531686165"],
+                    ["فهد 250.30.6 Buraydha", "+966563433854", "فهد30.6 .250 Buraydah"],
+                    ["250.1 Buraydah 1.7", "+966564716030"],
+                    ["ابوعلي القباع 2.7.250 Buraydh", "+966559879705"],
+                    ["α в ɒ α ℓ ℓ α н 250.Buraydah10.7", "+966549699100"],
+                    ["Buraydan 250.11.7", "+966500279992"],
+                    ["Sloom 250.1 Buraydah 17.7", "+966534716276"],
+                    ["Buraydah 19.7.250", "+966595120012"],
+                    ["250.1 Buraydah 7.6", "+966504287447"],
+                    ["250.1 Buraydah 29.5", "+201031882878"],
+                    ["300.1 Buraydha 30.5", "+966510634708"],
+                    ["250.1 Buraydah 28.6", "+966580630209"],
+                    ["250 Buraydah 2.10", "+966534319134"],
+                    ["250 Buraydah 19.11", "+966530432271"],
+                    ["300 Buraydah 28.11", "+966509100662"],
+                    ["250 Buraydah 28.11", "+966506566618"],
+                    ["200 Buraydah 29.11", "+966508540115"],
+                    ["عبدالكريم الصمعاني Buraydah 400.2 H", "+966552669843", "عبدالكريم الصمعاني"],
+                    ["ابوحمد 250 . Buraydah 1.12", "+966554284576"]
+                ]
+            },
+            {
+                id: 'vcf-jeddah-clean-2',
+                city: 'Jeddah',
+                fileName: 'jeddah-clean_2.vcf',
+                contacts: [
+                    ["200.1 Jeddah 4.5", "+966508627047"],
+                    [".23.5 200 Jeddah M Vàng 100", "+966534446500"],
+                    ["800.1 Outcall Jeddah 26.5", "+966541834552"],
+                    ["250.1 Jeddah Thái 26.5", "+966548920035"],
+                    ["خدمات عامة Jeddah 28.5 200", "+966555066585", "خدمات عامة"],
+                    ["500.1 Già Arabic Jeddah", "+966505211189"],
+                    ["200.1 Jeddah 20.5 Hãm Chơi R Bao", "+966565433365"],
+                    ["أبو عثمان 250.1.jeddah .2.6 .", "+966557191110"],
+                    ["200.1 Jeddah 3.6", "+966554363302"],
+                    ["200.1 Jeddah Thai 5.6", "+966549913365"],
+                    ["Ahmed Jeddah 4.6 .200", "+966533028636", "Ahmed Alaa"],
+                    ["Taif 200.1 Jeddah 5.6", "+966500472728"],
+                    ["أبو محمد الشنواري Kén 200.5.6 Jeddah", "+966558623061"],
+                    ["700.1 Outcall Jeddah 6.6", "+966549199570"],
+                    ["Suliman 250.1 .6.6 Jeddah", "+966536298338"],
+                    ["200.1 Già Jeddah 16.6", "+966506351379"],
+                    ["😈 أبو براءة 😈 250.20.6 Jeddah", "+966502543784"],
+                    ["مخمر 21.6.250 Jd", "+966564282759"],
+                    ["200.1 Jeddah 23.6", "+966533290129"],
+                    ["Idip Đòi Outcall300 Jeddah", "+966547481091"],
+                    ["Idip Đòi Outcall250 Jeddah", "+966547983676"],
+                    ["التيمي 250.1 30.6 Jeddah Thái", "+201154135110", "التيمي"],
+                    ["Hassan Jaber 3.7 .400.2 Jeddah", "+966567881378", "Hassan Jaber"],
+                    ["Đòi Outcall 200 Jeddah", "+966532972058"],
+                    ["250.1 Jeddah 1.6", "+966509646917"],
+                    ["200.1 Jeddah 27.5", "+966592377411"],
+                    ["محمد Jeddah 400/2", "+966599652358"],
+                    ["بندر عبدالله 250.18.7 Jeddah", "+966500699965"],
+                    ["Đòi Outcall250 Jeddah", "+966565020690"],
+                    ["200.1 Jeddah 15.6", "+966574548790"],
+                    ["200.1 Jeddah 11.6", "+966546379303"],
+                    ["700.1 Jeddah 29.8", "+966543073024"],
+                    ["Cách Jeddah 100km 200.1", "+966580306831"],
+                    ["ً200.1 Jeddah Thai31.8", "+966535430839"],
+                    ["200.1 Jeddah 25.5", "+966506514456"],
+                    ["250.1 Jeddah 24.5", "+966546487582"],
+                    ["250.1 Jeddah 26.5", "+966537531492"],
+                    ["250.1 Jeddah 27.5", "+966541425723"],
+                    ["200.1 Jeddah 30.6", "+966534608983"],
+                    ["200.1 Jeddah 19.6", "+966537857550"],
+                    ["250.1 Jeddah 3.6", "+966567451225"]
+                ]
             }
         ];
 
-        // ==========================================
-        // 3. DỮ LIỆU ỨNG DỤNG (.APK) - GITHUB RELEASES
-        // ==========================================
         const apkFiles = [
             {
                 id: 'apk-snapchat',
@@ -1233,17 +1726,21 @@
         ];
 
         // ==========================================
-        // 4. TIỆN ÍCH CHUNG & XỬ LÝ DANH BẠ (<= 20 SỐ)
+        // 3. TRẠNG THÁI ỨNG DỤNG
         // ==========================================
-        const CHUNK_SIZE = 20;
+        let cityContactParts = [];
+        let originalContactParts = [];
         let currentCityFilter = 'ALL';
-        let currentContactMode = 'CITY'; // 'CITY' hoặc 'ORIGINAL'
+        let currentContactMode = 'CITY';
         let currentContactCityFilter = 'ALL';
-        let toastTimer = null;
         const expandedContactParts = new Set();
+        let toastTimeout = null;
 
-        function escapeHtml(str) {
-            return String(str || '')
+        // ==========================================
+        // 4. HÀM TIỆN ÍCH & XỬ LÝ DỮ LIỆU
+        // ==========================================
+        function escapeHtml(value) {
+            return String(value ?? '')
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
@@ -1260,18 +1757,17 @@
             toast.classList.remove('opacity-0', 'translate-y-3');
             toast.classList.add('opacity-100', 'translate-y-0');
 
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
                 toast.classList.remove('opacity-100', 'translate-y-0');
                 toast.classList.add('opacity-0', 'translate-y-3');
-            }, 2200);
+            }, 2600);
         }
 
-        // Sao chép an toàn tương thích iFrame, iOS Safari & Android Chrome
-        function copyText(text, successMsg) {
+        function copyText(text, successMessage = 'Đã sao chép!') {
             try {
                 const textarea = document.createElement('textarea');
-                textarea.value = text;
+                textarea.value = String(text ?? '');
                 textarea.setAttribute('readonly', '');
                 textarea.style.position = 'fixed';
                 textarea.style.top = '-9999px';
@@ -1280,39 +1776,75 @@
                 textarea.focus();
                 textarea.select();
                 textarea.setSelectionRange(0, textarea.value.length);
-
-                const ok = document.execCommand('copy');
+                const copied = document.execCommand('copy');
                 document.body.removeChild(textarea);
 
-                if (ok) {
-                    showToast(successMsg || 'Đã sao chép vào bộ nhớ tạm!');
+                if (copied) {
+                    showToast(successMessage);
                 } else if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(text)
-                        .then(() => showToast(successMsg || 'Đã sao chép vào bộ nhớ tạm!'))
+                    navigator.clipboard.writeText(String(text ?? ''))
+                        .then(() => showToast(successMessage))
                         .catch(() => showToast('Không thể sao chép tự động, vui lòng thử lại.'));
                 } else {
-                    showToast('Không thể sao chép tự động.');
+                    showToast('Không thể sao chép tự động, vui lòng thử lại.');
                 }
             } catch (err) {
-                showToast('Lỗi khi sao chép dữ liệu.');
+                console.error('Lỗi sao chép:', err);
+                showToast('Không thể sao chép tự động.');
             }
         }
 
-        function downloadFile(fileName, content, mimeType) {
+        function downloadFile(fileName, content, mimeType = 'text/plain;charset=utf-8') {
             try {
                 const blob = new Blob([content], { type: mimeType });
                 const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = fileName;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = fileName;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
                 setTimeout(() => URL.revokeObjectURL(url), 1000);
                 showToast(`Đang tải xuống: ${fileName}`);
             } catch (err) {
-                showToast('Lỗi khi tải tệp xuống.');
+                console.error('Lỗi tải xuống:', err);
+                showToast('Không thể tải tệp xuống.');
             }
+        }
+
+        // Chuẩn hóa số điện thoại để phát hiện trùng lặp chính xác (gộp 05..., 9665..., 009665..., +9665...)
+        function normalizePhone(phone) {
+            let cleaned = String(phone || '').replace(/[^\d+]/g, '');
+            if (cleaned.startsWith('00')) {
+                cleaned = '+' + cleaned.slice(2);
+            }
+            if (/^05\d{8}$/.test(cleaned)) {
+                cleaned = '+966' + cleaned.slice(1);
+            } else if (/^9665\d{8}$/.test(cleaned)) {
+                cleaned = '+' + cleaned;
+            }
+            return cleaned;
+        }
+
+        // Tự động nhận diện khu vực từ tên tệp hoặc tên liên hệ
+        function detectCityFromText(text) {
+            const lower = String(text || '').toLowerCase();
+            if (lower.includes('jeddah') || lower.includes('jedda') || lower.includes('jedah')) return 'Jeddah';
+            if (lower.includes('buraydah') || lower.includes('buraidah') || lower.includes('burayda') || lower.includes('buraydha') || lower.includes('unaiza')) return 'Buraydah';
+            if (lower.includes('riyadh') || lower.includes('riyad')) return 'Riyadh';
+            if (lower.includes('hofuf') || lower.includes('hofu')) return 'Hofuf';
+            if (lower.includes('khobar') || lower.includes('khonar')) return 'Khobar';
+            if (lower.includes('dammam')) return 'Dammam';
+            if (lower.includes('abha')) return 'Abha';
+            return 'Khác';
+        }
+
+        function getAllVcfFiles() {
+            return vcfFiles;
+        }
+
+        function getAllProxyFiles() {
+            return proxyFiles;
         }
 
         // Tạo nội dung chuẩn vCard 3.0 từ mảng liên hệ
@@ -1334,23 +1866,26 @@
             }).join('\r\n') + '\r\n';
         }
 
-        // Tạo các phần danh bạ theo Khu vực (lọc trùng SĐT, tối đa 20 số/phần)
+        // Tạo các phần danh bạ theo Khu vực (lọc trùng toàn cục, tối đa 20 số/phần)
         function buildCityContactParts() {
             const grouped = {};
+            const globalSeen = new Set();
             const cityOrder = ['Buraydah', 'Jeddah', 'Riyadh', 'Dammam', 'Hofuf', 'Khobar'];
 
-            vcfFiles.forEach(file => {
-                if (!grouped[file.city]) {
-                    grouped[file.city] = { seen: new Set(), list: [] };
-                }
+            getAllVcfFiles().forEach(file => {
                 file.contacts.forEach(item => {
                     const name = item[0] || 'Không tên';
                     const phone = item[1] || '';
                     const org = item[2] || '';
-                    const normalized = phone.replace(/[\s\-()]/g, '');
-                    if (!normalized || grouped[file.city].seen.has(normalized)) return;
-                    grouped[file.city].seen.add(normalized);
-                    grouped[file.city].list.push({ name, phone, org });
+                    const normalized = normalizePhone(phone);
+                    if (!normalized || globalSeen.has(normalized)) return;
+                    globalSeen.add(normalized);
+
+                    const city = file.city && file.city !== 'Khác' ? file.city : detectCityFromText(name);
+                    if (!grouped[city]) {
+                        grouped[city] = [];
+                    }
+                    grouped[city].push({ name, phone, org });
                 });
             });
 
@@ -1361,7 +1896,7 @@
 
             const parts = [];
             orderedCities.forEach(city => {
-                const list = grouped[city].list;
+                const list = grouped[city];
                 const totalChunks = Math.ceil(list.length / CHUNK_SIZE);
                 for (let i = 0; i < totalChunks; i++) {
                     const slice = list.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
@@ -1380,15 +1915,22 @@
             return parts;
         }
 
-        // Tạo các phần danh bạ theo Tệp gốc (tối đa 20 số/phần)
+        // Tạo các phần danh bạ theo Tệp gốc (lọc trùng trong từng tệp, tối đa 20 số/phần)
         function buildOriginalContactParts() {
             const parts = [];
-            vcfFiles.forEach(file => {
-                const list = file.contacts.map(item => ({
-                    name: item[0] || 'Không tên',
-                    phone: item[1] || '',
-                    org: item[2] || ''
-                }));
+            getAllVcfFiles().forEach(file => {
+                const seenInFile = new Set();
+                const list = [];
+                file.contacts.forEach(item => {
+                    const name = item[0] || 'Không tên';
+                    const phone = item[1] || '';
+                    const org = item[2] || '';
+                    const normalized = normalizePhone(phone);
+                    if (!normalized || seenInFile.has(normalized)) return;
+                    seenInFile.add(normalized);
+                    list.push({ name, phone, org });
+                });
+
                 const baseName = file.fileName.replace(/\.vcf$/i, '');
                 const totalChunks = Math.ceil(list.length / CHUNK_SIZE);
 
@@ -1410,8 +1952,10 @@
             return parts;
         }
 
-        const cityContactParts = buildCityContactParts();
-        const originalContactParts = buildOriginalContactParts();
+        function rebuildContactParts() {
+            cityContactParts = buildCityContactParts();
+            originalContactParts = buildOriginalContactParts();
+        }
 
         function getCurrentContactParts() {
             return currentContactMode === 'CITY' ? cityContactParts : originalContactParts;
@@ -1433,8 +1977,9 @@
         // 5. ĐIỀU KHIỂN GIAO DIỆN & RENDER
         // ==========================================
         function updateBadges() {
-            const totalProxyFiles = proxyFiles.length;
-            const totalProxyLines = proxyFiles.reduce((sum, f) => sum + f.sanitizedLines.length, 0);
+            const allProxies = getAllProxyFiles();
+            const totalProxyFiles = allProxies.length;
+            const totalProxyLines = allProxies.reduce((sum, f) => sum + f.sanitizedLines.length, 0);
             const totalParts = getCurrentContactParts().length;
             const totalApks = apkFiles.length;
 
@@ -1495,10 +2040,12 @@
             const container = document.getElementById('proxy-city-filters');
             if (!container) return;
 
-            const cities = ['ALL', ...proxyFiles.map(f => f.city)];
+            const allProxies = getAllProxyFiles();
+            const uniqueCities = [...new Set(allProxies.map(f => f.city))];
+            const cities = ['ALL', ...uniqueCities];
             container.innerHTML = cities.map(city => {
                 const isActive = currentCityFilter === city;
-                const label = city === 'ALL' ? `Tất cả (${proxyFiles.length})` : city;
+                const label = city === 'ALL' ? `Tất cả (${allProxies.length})` : city;
                 const activeClasses = isActive
                     ? 'bg-indigo-600 text-white shadow-xs border-indigo-600'
                     : 'bg-white text-slate-600 hover:text-slate-900 border-slate-200 hover:border-slate-300';
@@ -1511,35 +2058,36 @@
         }
 
         function copyProxyHost(fileId, lineIdx) {
-            const file = proxyFiles.find(f => f.id === fileId);
+            const file = getAllProxyFiles().find(f => f.id === fileId);
             if (!file || !file.sanitizedLines[lineIdx]) return;
             const { host } = parseProxyLine(file.sanitizedLines[lineIdx]);
             copyText(host, `Đã sao chép Host: ${host}`);
         }
 
         function copyProxyPass(fileId, lineIdx) {
-            const file = proxyFiles.find(f => f.id === fileId);
+            const file = getAllProxyFiles().find(f => f.id === fileId);
             if (!file || !file.sanitizedLines[lineIdx]) return;
             const { pass } = parseProxyLine(file.sanitizedLines[lineIdx]);
             copyText(pass, `Đã sao chép Pass #${lineIdx + 1} (${file.city})`);
         }
 
         function copyProxyFile(fileId) {
-            const file = proxyFiles.find(f => f.id === fileId);
+            const file = getAllProxyFiles().find(f => f.id === fileId);
             if (!file) return;
             copyText(file.sanitizedLines.join('\n'), `Đã sao chép ${file.sanitizedLines.length} dòng proxy (${file.city})!`);
         }
 
         function downloadProxyFile(fileId) {
-            const file = proxyFiles.find(f => f.id === fileId);
+            const file = getAllProxyFiles().find(f => f.id === fileId);
             if (!file) return;
             downloadFile(file.fileName, file.sanitizedLines.join('\n'), 'text/plain;charset=utf-8');
         }
 
         function copyAllVisibleProxies() {
+            const allProxies = getAllProxyFiles();
             const visibleFiles = currentCityFilter === 'ALL'
-                ? proxyFiles
-                : proxyFiles.filter(f => f.city === currentCityFilter);
+                ? allProxies
+                : allProxies.filter(f => f.city === currentCityFilter);
             const allLines = visibleFiles.flatMap(f => f.sanitizedLines);
             if (allLines.length === 0) {
                 showToast('Không có proxy nào để sao chép.');
@@ -1552,9 +2100,19 @@
             const container = document.getElementById('proxies-container');
             if (!container) return;
 
+            const allProxies = getAllProxyFiles();
             const visibleFiles = currentCityFilter === 'ALL'
-                ? proxyFiles
-                : proxyFiles.filter(f => f.city === currentCityFilter);
+                ? allProxies
+                : allProxies.filter(f => f.city === currentCityFilter);
+
+            if (visibleFiles.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2">
+                        <p class="text-slate-700 text-sm font-semibold">Không có danh sách Proxy nào phù hợp.</p>
+                    </div>
+                `;
+                return;
+            }
 
             container.innerHTML = visibleFiles.map(file => {
                 const linesHtml = file.sanitizedLines.map((line, idx) => {
@@ -1565,17 +2123,19 @@
                                 <span class="text-[11px] font-bold text-slate-400 shrink-0">#${idx + 1}</span>
                                 <div class="flex items-center gap-2 flex-1 min-w-0 justify-end">
                                     <span class="text-xs font-mono text-slate-700 truncate">${escapeHtml(host)}</span>
-                                    <button onclick="copyProxyHost('${file.id}', ${idx})" class="px-3 py-1.5 bg-white hover:bg-indigo-50 text-indigo-600 border border-indigo-200 rounded-lg text-xs font-semibold whitespace-nowrap active:scale-95 transition-all shrink-0">
+                                    <button onclick="copyProxyHost('${escapeHtml(file.id)}', ${idx})" class="px-3 py-1.5 bg-white hover:bg-indigo-50 text-indigo-600 border border-indigo-200 rounded-lg text-xs font-semibold whitespace-nowrap active:scale-95 transition-all shrink-0">
                                         Copy Host
                                     </button>
                                 </div>
                             </div>
-                            <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/70">
-                                <span class="text-[11px] font-mono text-slate-600 break-all leading-relaxed flex-1">${escapeHtml(pass)}</span>
-                                <button onclick="copyProxyPass('${file.id}', ${idx})" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold whitespace-nowrap active:scale-95 transition-all shrink-0 shadow-xs">
-                                    Copy Pass
-                                </button>
-                            </div>
+                            ${pass ? `
+                                <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/70">
+                                    <span class="text-[11px] font-mono text-slate-600 break-all leading-relaxed flex-1">${escapeHtml(pass)}</span>
+                                    <button onclick="copyProxyPass('${escapeHtml(file.id)}', ${idx})" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold whitespace-nowrap active:scale-95 transition-all shrink-0 shadow-xs">
+                                        Copy Pass
+                                    </button>
+                                </div>
+                            ` : ''}
                         </div>
                     `;
                 }).join('');
@@ -1591,13 +2151,13 @@
                                 <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1 truncate">${escapeHtml(file.fileName)}</h3>
                             </div>
                             <div class="flex items-center gap-2 w-full sm:w-auto">
-                                <button onclick="copyProxyFile('${file.id}')" class="flex-1 sm:flex-initial justify-center px-3 py-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-xl text-xs font-semibold flex items-center gap-1.5 active:scale-95 transition-all">
+                                <button onclick="copyProxyFile('${escapeHtml(file.id)}')" class="flex-1 sm:flex-initial justify-center px-3 py-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-xl text-xs font-semibold flex items-center gap-1.5 active:scale-95 transition-all">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
                                     </svg>
                                     <span>Copy tệp</span>
                                 </button>
-                                <button onclick="downloadProxyFile('${file.id}')" class="flex-1 sm:flex-initial justify-center px-3 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 active:scale-95 transition-all">
+                                <button onclick="downloadProxyFile('${escapeHtml(file.id)}')" class="flex-1 sm:flex-initial justify-center px-3 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 active:scale-95 transition-all">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
                                     </svg>
@@ -1613,23 +2173,18 @@
             }).join('');
         }
 
-        // ----- RENDER DANH BẠ -----
+        // ----- RENDER DANH BẠ (.VCF) -----
         function setContactMode(mode) {
             currentContactMode = mode;
             currentContactCityFilter = 'ALL';
-            expandedContactParts.clear();
 
-            const btnCity = document.getElementById('mode-contact-city');
-            const btnOrig = document.getElementById('mode-contact-original');
-            if (btnCity && btnOrig) {
-                if (mode === 'CITY') {
-                    btnCity.className = 'px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-blue-600 shadow-xs';
-                    btnOrig.className = 'px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900';
-                } else {
-                    btnOrig.className = 'px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-blue-600 shadow-xs';
-                    btnCity.className = 'px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900';
-                }
-            }
+            const cityBtn = document.getElementById('mode-contact-city');
+            const origBtn = document.getElementById('mode-contact-original');
+            const activeClass = 'px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-blue-600 shadow-xs';
+            const inactiveClass = 'px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900';
+
+            if (cityBtn) cityBtn.className = mode === 'CITY' ? activeClass : inactiveClass;
+            if (origBtn) origBtn.className = mode === 'ORIGINAL' ? activeClass : inactiveClass;
 
             updateBadges();
             renderContactFilters();
@@ -1646,7 +2201,7 @@
             const input = document.getElementById('contact-search');
             const clearBtn = document.getElementById('contact-search-clear');
             if (input && clearBtn) {
-                clearBtn.classList.toggle('hidden', !input.value.trim());
+                clearBtn.classList.toggle('hidden', input.value.trim().length === 0);
             }
             renderContacts();
         }
@@ -1654,42 +2209,14 @@
         function clearContactSearch() {
             const input = document.getElementById('contact-search');
             const clearBtn = document.getElementById('contact-search-clear');
-            if (input) input.value = '';
-            if (clearBtn) clearBtn.classList.add('hidden');
+            if (input) {
+                input.value = '';
+                input.focus();
+            }
+            if (clearBtn) {
+                clearBtn.classList.add('hidden');
+            }
             renderContacts();
-        }
-
-        function renderContactFilters() {
-            const container = document.getElementById('contact-city-filters');
-            if (!container) return;
-
-            const allParts = getCurrentContactParts();
-            const cityCounts = {};
-            allParts.forEach(p => {
-                cityCounts[p.city] = (cityCounts[p.city] || 0) + 1;
-            });
-
-            const cityOrder = ['Buraydah', 'Jeddah', 'Riyadh', 'Dammam', 'Hofuf', 'Khobar'];
-            const availableCities = [
-                ...cityOrder.filter(c => cityCounts[c]),
-                ...Object.keys(cityCounts).filter(c => !cityOrder.includes(c))
-            ];
-
-            const buttons = ['ALL', ...availableCities];
-            container.innerHTML = buttons.map(city => {
-                const isActive = currentContactCityFilter === city;
-                const label = city === 'ALL'
-                    ? `Tất cả (${allParts.length})`
-                    : `${city} (${cityCounts[city]})`;
-                const activeClasses = isActive
-                    ? 'bg-blue-600 text-white shadow-xs border-blue-600'
-                    : 'bg-white text-slate-600 hover:text-slate-900 border-slate-200 hover:border-slate-300';
-                return `
-                    <button onclick="setContactCityFilter('${escapeHtml(city)}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border whitespace-nowrap transition-all active:scale-95 ${activeClasses}">
-                        ${escapeHtml(label)}
-                    </button>
-                `;
-            }).join('');
         }
 
         function toggleContactPart(partId) {
@@ -1707,57 +2234,101 @@
             downloadFile(part.fileName, part.content, 'text/vcard;charset=utf-8');
         }
 
-        function copyContactPhone(partId, contactIdx) {
+        function copyContactPhone(partId, idx) {
             const part = getCurrentContactParts().find(p => p.id === partId);
-            if (!part || !part.contacts[contactIdx]) return;
-            const c = part.contacts[contactIdx];
-            copyText(c.phone, `Đã sao chép SĐT: ${c.phone}`);
+            if (!part || !part.contacts[idx]) return;
+            const phone = part.contacts[idx].phone;
+            copyText(phone, `Đã sao chép SĐT: ${phone}`);
+        }
+
+        function renderContactFilters() {
+            const container = document.getElementById('contact-city-filters');
+            if (!container) return;
+
+            const allParts = getCurrentContactParts();
+            const cityCounts = {};
+            const uniqueCities = [];
+
+            allParts.forEach(part => {
+                if (!cityCounts[part.city]) {
+                    cityCounts[part.city] = 0;
+                    uniqueCities.push(part.city);
+                }
+                cityCounts[part.city]++;
+            });
+
+            if (currentContactCityFilter !== 'ALL' && !cityCounts[currentContactCityFilter]) {
+                currentContactCityFilter = 'ALL';
+            }
+
+            const cities = ['ALL', ...uniqueCities];
+            container.innerHTML = cities.map(city => {
+                const isActive = currentContactCityFilter === city;
+                const label = city === 'ALL'
+                    ? `Tất cả (${allParts.length})`
+                    : `${city} (${cityCounts[city]})`;
+                const activeClasses = isActive
+                    ? 'bg-blue-600 text-white shadow-xs border-blue-600'
+                    : 'bg-white text-slate-600 hover:text-slate-900 border-slate-200 hover:border-slate-300';
+                return `
+                    <button onclick="setContactCityFilter('${escapeHtml(city)}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border whitespace-nowrap transition-all active:scale-95 ${activeClasses}">
+                        ${escapeHtml(label)}
+                    </button>
+                `;
+            }).join('');
         }
 
         function renderContacts() {
             const container = document.getElementById('contacts-container');
-            const totalContactsEl = document.getElementById('total-contacts-count');
-            const totalPartsEl = document.getElementById('total-parts-count');
-            const searchInput = document.getElementById('contact-search');
             if (!container) return;
 
-            const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+            const searchEl = document.getElementById('contact-search');
+            const query = searchEl ? searchEl.value.trim().toLowerCase() : '';
+            const normalizedQueryDigits = query.replace(/[^\d+]/g, '');
+
             const allParts = getCurrentContactParts();
+            const cityParts = currentContactCityFilter === 'ALL'
+                ? allParts
+                : allParts.filter(p => p.city === currentContactCityFilter);
 
-            const filteredParts = allParts
-                .filter(part => currentContactCityFilter === 'ALL' || part.city === currentContactCityFilter)
-                .map(part => {
-                    if (!query) {
-                        return { part, matchedContacts: part.contacts.map((c, idx) => ({ c, idx })) };
-                    }
-                    const partMatches =
-                        part.title.toLowerCase().includes(query) ||
-                        part.fileName.toLowerCase().includes(query) ||
-                        part.tag.toLowerCase().includes(query);
-                    const matchingContacts = part.contacts
-                        .map((c, idx) => ({ c, idx }))
-                        .filter(({ c }) =>
-                            c.name.toLowerCase().includes(query) ||
-                            c.phone.toLowerCase().includes(query)
-                        );
-                    if (partMatches) {
-                        return { part, matchedContacts: part.contacts.map((c, idx) => ({ c, idx })) };
-                    }
-                    if (matchingContacts.length > 0) {
-                        return { part, matchedContacts: matchingContacts };
-                    }
-                    return null;
-                })
-                .filter(Boolean);
+            const filteredParts = [];
+            let totalVisibleContacts = 0;
 
-            const totalContactsShown = filteredParts.reduce((sum, item) => sum + item.matchedContacts.length, 0);
-            if (totalContactsEl) totalContactsEl.textContent = totalContactsShown;
+            cityParts.forEach(part => {
+                const partMetaMatches = query && (
+                    part.title.toLowerCase().includes(query) ||
+                    part.fileName.toLowerCase().includes(query) ||
+                    part.city.toLowerCase().includes(query)
+                );
+
+                const matchedContacts = part.contacts
+                    .map((c, idx) => ({ c, idx }))
+                    .filter(({ c }) => {
+                        if (!query || partMetaMatches) return true;
+                        const nameMatch = (c.name || '').toLowerCase().includes(query);
+                        const orgMatch = (c.org || '').toLowerCase().includes(query);
+                        const phoneRaw = (c.phone || '').toLowerCase();
+                        const phoneMatch = phoneRaw.includes(query) ||
+                            (normalizedQueryDigits && normalizePhone(c.phone).includes(normalizedQueryDigits));
+                        return nameMatch || orgMatch || phoneMatch;
+                    });
+
+                if (matchedContacts.length > 0) {
+                    filteredParts.push({ part, matchedContacts });
+                    totalVisibleContacts += matchedContacts.length;
+                }
+            });
+
+            const totalPartsEl = document.getElementById('total-parts-count');
+            const totalContactsEl = document.getElementById('total-contacts-count');
             if (totalPartsEl) totalPartsEl.textContent = filteredParts.length;
+            if (totalContactsEl) totalContactsEl.textContent = totalVisibleContacts;
 
             if (filteredParts.length === 0) {
                 container.innerHTML = `
-                    <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center">
-                        <p class="text-slate-500 text-sm font-medium">Không tìm thấy phần danh bạ hoặc số điện thoại phù hợp.</p>
+                    <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2">
+                        <p class="text-slate-700 text-sm font-semibold">Không tìm thấy liên hệ phù hợp.</p>
+                        <p class="text-slate-500 text-xs">Hãy thử từ khóa khác hoặc bấm xóa bộ lọc tìm kiếm.</p>
                     </div>
                 `;
                 return;
@@ -1827,6 +2398,16 @@
             const container = document.getElementById('apks-container');
             if (!container) return;
 
+            if (apkFiles.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2">
+                        <p class="text-slate-700 text-sm font-semibold">Chưa có tệp APK nào được cấu hình.</p>
+                        <p class="text-slate-500 text-xs">Bạn có thể thêm liên kết tải tệp .apk vào mảng <strong>apkFiles</strong> trong mã nguồn.</p>
+                    </div>
+                `;
+                return;
+            }
+
             container.innerHTML = apkFiles.map(apk => {
                 const isReady = apk.downloadUrl && apk.downloadUrl.startsWith('http');
                 const statusBadge = isReady
@@ -1880,6 +2461,7 @@
         // ==========================================
         function initApp() {
             try {
+                rebuildContactParts();
                 updateBadges();
                 renderProxyFilters();
                 renderProxies();
